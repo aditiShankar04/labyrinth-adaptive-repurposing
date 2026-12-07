@@ -218,3 +218,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Evidence extraction: NCBI response cache and downloaded article text (reuse terms vary by article)
+evidence_extraction/.ncbi_cache/
+evidence_extraction/corpus/*/papers/

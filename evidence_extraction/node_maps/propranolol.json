@@ -1,0 +1,16 @@
+{
+  "scenario_id_hint": "propranolol-ih",
+  "description": "Keyword map from extracted literature records to nodes in data/propranolol-scenario-v2.json. Terms are matched against a record's experiment, endpoint, and biological model text. A record that matches two nodes equally is left unmapped for a reviewer.",
+  "never_map_node_types": ["final_decision"],
+  "nodes": {
+    "beta_mechanism": ["beta-adrenergic", "β-adrenergic", "beta-ar", "β-ar", "adrenergic receptor", "camp", "mapk", "erk"],
+    "apoptosis_mechanism": ["apoptosis", "apoptotic", "caspase", "annexin"],
+    "vegf_mechanism": ["vegf", "vegfr", "angiogenic", "angiogenesis", "anti-angiogenic"],
+    "beta_independent": ["r(+)", "r-propranolol", "enantiomer", "beta-independent", "non-beta-blocking"],
+    "sox18": ["sox18"],
+    "cellular_effect": ["differentiation", "vasculogenesis", "vessel formation in vitro", "tube formation", "proliferation"],
+    "in_vivo_effect": ["xenograft", "mouse model", "murine", "in vivo", "matrigel plug"],
+    "safety": ["hypoglycemia", "bradycardia", "hypotension", "adverse event", "tolerability", "safety"],
+    "clinical_signal": ["randomized", "placebo", "clinical trial", "case series", "lesion resolution", "infants treated"]
+  }
+}

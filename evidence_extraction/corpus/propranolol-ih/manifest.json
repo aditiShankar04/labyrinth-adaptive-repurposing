@@ -1,0 +1,129 @@
+{
+  "retrieved_at": "2026-12-07T23:49:30+00:00",
+  "source": "NCBI E-utilities (PubMed, PMC)",
+  "query": null,
+  "requested_pmids": [
+    "26574555",
+    "22580939",
+    "25728347",
+    "29767244",
+    "30986805",
+    "31358114",
+    "34874911",
+    "25693013",
+    "33776033",
+    "35163250"
+  ],
+  "filters": {
+    "require_full_text": false,
+    "exclude_reviews": true,
+    "max_results": 20
+  },
+  "search_result_count": null,
+  "included": [
+    "26574555",
+    "22580939",
+    "25728347",
+    "29767244",
+    "30986805",
+    "31358114",
+    "34874911",
+    "25693013",
+    "35163250"
+  ],
+  "decisions": [
+    {
+      "pmid": "26574555",
+      "pmcid": "PMC4704871",
+      "title": "Propranolol Targets Hemangioma Stem Cells via cAMP and Mitogen-Activated Protein Kinase Regulation.",
+      "included": true,
+      "reasons": [],
+      "full_text_available": true,
+      "full_text_note": ""
+    },
+    {
+      "pmid": "22580939",
+      "pmcid": null,
+      "title": "Propranolol induces regression of hemangioma cells through HIF-1α-mediated inhibition of VEGF-A.",
+      "included": true,
+      "reasons": [],
+      "full_text_available": false,
+      "full_text_note": "no PMCID"
+    },
+    {
+      "pmid": "25728347",
+      "pmcid": null,
+      "title": "Propranolol induces regression of hemangioma cells via the down-regulation of the PI3K/Akt/eNOS/VEGF pathway.",
+      "included": true,
+      "reasons": [],
+      "full_text_available": false,
+      "full_text_note": "no PMCID"
+    },
+    {
+      "pmid": "29767244",
+      "pmcid": "PMC6059697",
+      "title": "Propranolol induces hemangioma endothelial cell apoptosis via a p53‑BAX mediated pathway.",
+      "included": true,
+      "reasons": [],
+      "full_text_available": true,
+      "full_text_note": ""
+    },
+    {
+      "pmid": "30986805",
+      "pmcid": null,
+      "title": "Propranolol suppresses infantile hemangioma cell proliferation and promotes apoptosis by upregulating miR-125b expression.",
+      "included": true,
+      "reasons": [],
+      "full_text_available": false,
+      "full_text_note": "no PMCID"
+    },
+    {
+      "pmid": "31358114",
+      "pmcid": "PMC6667216",
+      "title": "R-propranolol is a small molecule inhibitor of the SOX18 transcription factor in a rare vascular syndrome and hemangioma.",
+      "included": true,
+      "reasons": [],
+      "full_text_available": true,
+      "full_text_note": ""
+    },
+    {
+      "pmid": "34874911",
+      "pmcid": "PMC8803322",
+      "title": "Non-beta blocker enantiomers of propranolol and atenolol inhibit vasculogenesis in infantile hemangioma.",
+      "included": true,
+      "reasons": [],
+      "full_text_available": true,
+      "full_text_note": ""
+    },
+    {
+      "pmid": "25693013",
+      "pmcid": null,
+      "title": "A randomized, controlled trial of oral propranolol in infantile hemangioma.",
+      "included": true,
+      "reasons": [],
+      "full_text_available": false,
+      "full_text_note": "no PMCID"
+    },
+    {
+      "pmid": "33776033",
+      "pmcid": null,
+      "title": "Propranolol Therapy in Infantile Hemangioma: It Is Not Just About the Beta.",
+      "included": false,
+      "reasons": [
+        "publication type: Systematic Review"
+      ],
+      "full_text_available": false,
+      "full_text_note": "no PMCID"
+    },
+    {
+      "pmid": "35163250",
+      "pmcid": "PMC8835934",
+      "title": "Blockade of β2-Adrenergic Receptor Reduces Inflammation and Oxidative Stress in Clear Cell Renal Cell Carcinoma.",
+      "included": true,
+      "reasons": [],
+      "full_text_available": true,
+      "full_text_note": ""
+    }
+  ],
+  "network_requests": 6
+}

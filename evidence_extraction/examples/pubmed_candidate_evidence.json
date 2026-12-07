@@ -1,0 +1,378 @@
+{
+  "scenario_id": "propranolol-ih-historical-002",
+  "drug": "Propranolol",
+  "disease": "Infantile hemangioma",
+  "generated_at": "2026-12-07T23:40:36+00:00",
+  "note": "Candidate evidence for scientist review. Not applied to the scenario and not visible to the planner. Absence of a finding is not a negative result.",
+  "counts": {
+    "records": 13,
+    "candidates": 10,
+    "unmapped": 2,
+    "excluded": 1
+  },
+  "node_summary": {
+    "clinical_signal": {
+      "node_name": "Clinical Treatment Signal",
+      "record_count": 1,
+      "directions": {
+        "supports": 1
+      },
+      "first_reported_year": 2015,
+      "record_ids": [
+        "pm-10"
+      ]
+    },
+    "beta_mechanism": {
+      "node_name": "Beta-Adrenergic Mechanism",
+      "record_count": 1,
+      "directions": {
+        "supports": 1
+      },
+      "first_reported_year": 2016,
+      "record_ids": [
+        "pm-01"
+      ]
+    },
+    "apoptosis_mechanism": {
+      "node_name": "Apoptosis Mechanism",
+      "record_count": 2,
+      "directions": {
+        "supports": 2
+      },
+      "first_reported_year": 2018,
+      "record_ids": [
+        "pm-05",
+        "pm-06"
+      ]
+    },
+    "vegf_mechanism": {
+      "node_name": "VEGF / Anti-Angiogenic Mechanism",
+      "record_count": 1,
+      "directions": {
+        "supports": 1
+      },
+      "first_reported_year": 2012,
+      "record_ids": [
+        "pm-03"
+      ]
+    },
+    "beta_independent": {
+      "node_name": "Beta-Independent Activity",
+      "record_count": 1,
+      "directions": {
+        "supports": 1
+      },
+      "first_reported_year": 2019,
+      "record_ids": [
+        "pm-07"
+      ]
+    },
+    "sox18": {
+      "node_name": "SOX18 Mechanism",
+      "record_count": 1,
+      "directions": {
+        "supports": 1
+      },
+      "first_reported_year": 2022,
+      "record_ids": [
+        "pm-09"
+      ]
+    },
+    "in_vivo_effect": {
+      "node_name": "In-Vivo Disease-Relevant Effect",
+      "record_count": 2,
+      "directions": {
+        "supports": 2
+      },
+      "first_reported_year": 2016,
+      "record_ids": [
+        "pm-02",
+        "pm-08"
+      ]
+    },
+    "safety": {
+      "node_name": "Pediatric Safety and Tolerability",
+      "record_count": 1,
+      "directions": {
+        "supports": 1
+      },
+      "first_reported_year": 2015,
+      "record_ids": [
+        "pm-11"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "beta_mechanism",
+      "node_name": "Beta-Adrenergic Mechanism",
+      "node_question": "Is beta-adrenergic signaling an important mediator?",
+      "record_id": "pm-01",
+      "pmid": "26574555",
+      "pmcid": "PMC4704871",
+      "publication_year": 2016,
+      "experiment": "Dose-response measurement of cAMP and ERK1/2 activation in propranolol-treated HemSCs",
+      "biological_model": "isolated hemangioma stem cells (HemSCs)",
+      "endpoint": "cAMP levels and ERK1/2 activation",
+      "finding": "Propranolol lowered cAMP and activated ERK1/2 in a dose-dependent fashion.",
+      "proposed_direction": "supports",
+      "supporting_text": "In isolated HemSCs, propranolol suppressed cAMP levels and activated extracellular signal-regulated kinase (ERK)1/2 in a dose-dependent fashion.",
+      "evidence_class": "extracted_literature",
+      "mapping": {
+        "method": "keyword",
+        "matched_terms": [
+          "camp"
+        ]
+      },
+      "extraction_review_status": "unreviewed",
+      "bridge_review_status": "needs_review"
+    },
+    {
+      "node_id": "in_vivo_effect",
+      "node_name": "In-Vivo Disease-Relevant Effect",
+      "node_question": "Does the effect reduce disease-relevant vessel formation in vivo?",
+      "record_id": "pm-02",
+      "pmid": "26574555",
+      "pmcid": "PMC4704871",
+      "publication_year": 2016,
+      "experiment": "Propranolol treatment with ultrasound Doppler imaging",
+      "biological_model": "mouse model of IH",
+      "endpoint": "vessel caliber and blood flow",
+      "finding": "Propranolol reduced vessel caliber and blood flow.",
+      "proposed_direction": "supports",
+      "supporting_text": "In a mouse model of IH, propranolol reduced the vessel caliber and blood flow assessed by ultrasound Doppler and increased activation of ERK1/2 in IH cells.",
+      "evidence_class": "extracted_literature",
+      "mapping": {
+        "method": "keyword",
+        "matched_terms": [
+          "mouse model"
+        ]
+      },
+      "extraction_review_status": "unreviewed",
+      "bridge_review_status": "needs_review"
+    },
+    {
+      "node_id": "vegf_mechanism",
+      "node_name": "VEGF / Anti-Angiogenic Mechanism",
+      "node_question": "Is VEGF suppression a major explanation for the clinical effect?",
+      "record_id": "pm-03",
+      "pmid": "22580939",
+      "pmcid": null,
+      "publication_year": 2012,
+      "experiment": "Western blot and ELISA of VEGF pathway proteins after propranolol treatment",
+      "biological_model": "cultured proliferating and involuting hemangioma endothelial cells",
+      "endpoint": "VEGF, VEGF-R1 and VEGF-R2 production",
+      "finding": "The cytotoxic effect was VEGF dependent, with decreased VEGF and VEGF receptor production.",
+      "proposed_direction": "supports",
+      "supporting_text": "This cytotoxic effect was VEGF (vascular endothelial growth factor) dependent, as demonstrated by decreased VEGF, VEGF-R1, and VEGF-R2 production.",
+      "evidence_class": "extracted_literature",
+      "mapping": {
+        "method": "keyword",
+        "matched_terms": [
+          "vegf"
+        ]
+      },
+      "extraction_review_status": "unreviewed",
+      "bridge_review_status": "needs_review"
+    },
+    {
+      "node_id": "apoptosis_mechanism",
+      "node_name": "Apoptosis Mechanism",
+      "node_question": "Does propranolol depend on inducing apoptosis at relevant concentrations?",
+      "record_id": "pm-05",
+      "pmid": "29767244",
+      "pmcid": "PMC6059697",
+      "publication_year": 2018,
+      "experiment": "Annexin V-FITC/propidium iodide flow cytometry after propranolol treatment",
+      "biological_model": "hemangioma endothelial cells (HemECs)",
+      "endpoint": "apoptosis rate",
+      "finding": "Apoptosis rate was significantly higher in propranolol-treated groups than controls.",
+      "proposed_direction": "supports",
+      "supporting_text": "The staining of the samples resulted in a significantly increased rate of apoptosis in experimental groups compared with the blank control group.",
+      "evidence_class": "extracted_literature",
+      "mapping": {
+        "method": "keyword",
+        "matched_terms": [
+          "apoptosis",
+          "annexin"
+        ]
+      },
+      "extraction_review_status": "unreviewed",
+      "bridge_review_status": "needs_review"
+    },
+    {
+      "node_id": "apoptosis_mechanism",
+      "node_name": "Apoptosis Mechanism",
+      "node_question": "Does propranolol depend on inducing apoptosis at relevant concentrations?",
+      "record_id": "pm-06",
+      "pmid": "30986805",
+      "pmcid": null,
+      "publication_year": 2019,
+      "experiment": "miR-125b inhibitor rescue experiment",
+      "biological_model": "endothelial cells isolated from infantile hemangioma patients",
+      "endpoint": "hemangioma cell growth and apoptosis",
+      "finding": "Blocking miR-125b abolished propranolol's effect on growth and apoptosis.",
+      "proposed_direction": "supports",
+      "supporting_text": "Interestingly, it was observed that regression of miR-125b expression by its inhibitor could abrogate the effect of propranolol on hemangioma cell growth and apoptosis.",
+      "evidence_class": "extracted_literature",
+      "mapping": {
+        "method": "keyword",
+        "matched_terms": [
+          "apoptosis"
+        ]
+      },
+      "extraction_review_status": "unreviewed",
+      "bridge_review_status": "needs_review"
+    },
+    {
+      "node_id": "beta_independent",
+      "node_name": "Beta-Independent Activity",
+      "node_question": "Is there meaningful anti-IH activity independent of strong beta blockade?",
+      "record_id": "pm-07",
+      "pmid": "31358114",
+      "pmcid": "PMC6667216",
+      "publication_year": 2019,
+      "experiment": "Molecular dissection of the R(+)-propranolol enantiomer's activity",
+      "biological_model": "molecular and cell assays",
+      "endpoint": "inhibition of the SOX18 transcription factor",
+      "finding": "R(+)-propranolol inhibits SOX18 independently of any anti-adrenergic effect.",
+      "proposed_direction": "supports",
+      "supporting_text": "Dissection of the molecular mechanism identified the R(+)-propranolol enantiomer as a small molecule inhibitor of the SOX18 transcription factor, independent of any anti-adrenergic effect.",
+      "evidence_class": "extracted_literature",
+      "mapping": {
+        "method": "keyword",
+        "matched_terms": [
+          "r(+)",
+          "enantiomer"
+        ]
+      },
+      "extraction_review_status": "unreviewed",
+      "bridge_review_status": "needs_review"
+    },
+    {
+      "node_id": "in_vivo_effect",
+      "node_name": "In-Vivo Disease-Relevant Effect",
+      "node_question": "Does the effect reduce disease-relevant vessel formation in vivo?",
+      "record_id": "pm-08",
+      "pmid": "34874911",
+      "pmcid": "PMC8803322",
+      "publication_year": 2022,
+      "experiment": "R(+) enantiomer treatment of HemSC xenografts",
+      "biological_model": "murine xenograft model of HemSCs",
+      "endpoint": "HemSC vessel formation in vivo",
+      "finding": "R(+) enantiomers of propranolol and atenolol inhibited vessel formation.",
+      "proposed_direction": "supports",
+      "supporting_text": "Both R(+) enantiomers inhibited HemSC vessel formation in vivo.",
+      "evidence_class": "extracted_literature",
+      "mapping": {
+        "method": "keyword",
+        "matched_terms": [
+          "xenograft",
+          "murine",
+          "in vivo"
+        ]
+      },
+      "extraction_review_status": "unreviewed",
+      "bridge_review_status": "needs_review"
+    },
+    {
+      "node_id": "sox18",
+      "node_name": "SOX18 Mechanism",
+      "node_question": "Does R(+) propranolol interfere with SOX18 function?",
+      "record_id": "pm-09",
+      "pmid": "34874911",
+      "pmcid": "PMC8803322",
+      "publication_year": 2022,
+      "experiment": "SOX18 target gene trans-activation and chromatin binding assays with R(+) propranolol",
+      "biological_model": "biochemical, biophysical, and molecular imaging assays",
+      "endpoint": "SOX18 transcriptional activity and dimer formation",
+      "finding": "R(+) propranolol disrupted SOX18 trans-activation, chromatin binding, and dimerization.",
+      "proposed_direction": "supports",
+      "supporting_text": "R(+) propranolol directly interfered with SOX18 target gene trans-activation, disrupted SOX18-chromatin binding dynamics, and reduced SOX18 dimer formation.",
+      "evidence_class": "extracted_literature",
+      "mapping": {
+        "method": "manual",
+        "matched_terms": []
+      },
+      "extraction_review_status": "unreviewed",
+      "bridge_review_status": "needs_review"
+    },
+    {
+      "node_id": "clinical_signal",
+      "node_name": "Clinical Treatment Signal",
+      "node_question": "Does propranolol produce a real IH treatment effect?",
+      "record_id": "pm-10",
+      "pmid": "25693013",
+      "pmcid": null,
+      "publication_year": 2015,
+      "experiment": "Multicenter randomized, double-blind, placebo-controlled phase 2-3 trial of oral propranolol",
+      "biological_model": "infants 1 to 5 months of age (n=456 treated)",
+      "endpoint": "complete or nearly complete resolution of the target hemangioma at week 24",
+      "finding": "Success in 60% with 3 mg/kg/day for 6 months versus 4% with placebo.",
+      "proposed_direction": "supports",
+      "supporting_text": "The frequency of successful treatment was higher with this regimen than with placebo (60% vs. 4%, P<0.001).",
+      "evidence_class": "extracted_literature",
+      "mapping": {
+        "method": "keyword",
+        "matched_terms": [
+          "randomized",
+          "placebo"
+        ]
+      },
+      "extraction_review_status": "unreviewed",
+      "bridge_review_status": "needs_review"
+    },
+    {
+      "node_id": "safety",
+      "node_name": "Pediatric Safety and Tolerability",
+      "node_question": "Is an effective regimen manageable with appropriate restrictions and monitoring?",
+      "record_id": "pm-11",
+      "pmid": "25693013",
+      "pmcid": null,
+      "publication_year": 2015,
+      "experiment": "Adverse event monitoring in a randomized trial",
+      "biological_model": "infants 1 to 5 months of age",
+      "endpoint": "frequency of hypoglycemia, hypotension, bradycardia, and bronchospasm",
+      "finding": "Known adverse events were infrequent and did not differ significantly from placebo.",
+      "proposed_direction": "supports",
+      "supporting_text": "Known adverse events associated with propranolol (hypoglycemia, hypotension, bradycardia, and bronchospasm) occurred infrequently, with no significant difference in frequency between the placebo group and the groups receiving propranolol.",
+      "evidence_class": "extracted_literature",
+      "mapping": {
+        "method": "keyword",
+        "matched_terms": [
+          "hypoglycemia",
+          "bradycardia",
+          "hypotension",
+          "adverse event"
+        ]
+      },
+      "extraction_review_status": "unreviewed",
+      "bridge_review_status": "needs_review"
+    }
+  ],
+  "unmapped": [
+    {
+      "record_id": "pm-04",
+      "experiment": "Tube formation assay with norepinephrine stimulation and propranolol pretreatment",
+      "reason": "ambiguous: equally matches vegf_mechanism, cellular_effect",
+      "possible_nodes": [
+        "vegf_mechanism",
+        "cellular_effect"
+      ]
+    },
+    {
+      "record_id": "pm-12",
+      "experiment": "Comparison of clinical plasma concentrations with concentrations needed to kill HemSCs",
+      "reason": "no node keywords matched",
+      "possible_nodes": []
+    }
+  ],
+  "excluded": [
+    {
+      "record_id": "pm-13",
+      "reasons": [
+        "rejected during extraction review"
+      ]
+    }
+  ]
+}

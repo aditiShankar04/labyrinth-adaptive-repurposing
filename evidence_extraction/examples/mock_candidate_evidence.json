@@ -1,0 +1,217 @@
+{
+  "scenario_id": "propranolol-ih-historical-002",
+  "drug": "Propranolol",
+  "disease": "Infantile hemangioma",
+  "generated_at": "2026-12-07T23:38:13+00:00",
+  "note": "Candidate evidence for scientist review. Not applied to the scenario and not visible to the planner. Absence of a finding is not a negative result.",
+  "counts": {
+    "records": 7,
+    "candidates": 5,
+    "unmapped": 1,
+    "excluded": 1
+  },
+  "node_summary": {
+    "beta_mechanism": {
+      "node_name": "Beta-Adrenergic Mechanism",
+      "record_count": 1,
+      "directions": {
+        "supports": 1
+      },
+      "first_reported_year": 2011,
+      "record_ids": [
+        "mock-01"
+      ]
+    },
+    "vegf_mechanism": {
+      "node_name": "VEGF / Anti-Angiogenic Mechanism",
+      "record_count": 1,
+      "directions": {
+        "inconclusive": 1
+      },
+      "first_reported_year": 2012,
+      "record_ids": [
+        "mock-02"
+      ]
+    },
+    "sox18": {
+      "node_name": "SOX18 Mechanism",
+      "record_count": 1,
+      "directions": {
+        "supports": 1
+      },
+      "first_reported_year": 2016,
+      "record_ids": [
+        "mock-07"
+      ]
+    },
+    "in_vivo_effect": {
+      "node_name": "In-Vivo Disease-Relevant Effect",
+      "record_count": 1,
+      "directions": {
+        "supports": 1
+      },
+      "first_reported_year": 2014,
+      "record_ids": [
+        "mock-03"
+      ]
+    },
+    "safety": {
+      "node_name": "Pediatric Safety and Tolerability",
+      "record_count": 1,
+      "directions": {
+        "supports": 1
+      },
+      "first_reported_year": 2010,
+      "record_ids": [
+        "mock-04"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "beta_mechanism",
+      "node_name": "Beta-Adrenergic Mechanism",
+      "node_question": "Is beta-adrenergic signaling an important mediator?",
+      "record_id": "mock-01",
+      "pmid": "MOCK-0001",
+      "pmcid": "MOCK-PMC-0001",
+      "publication_year": 2011,
+      "experiment": "Beta-adrenergic receptor signaling assay measuring cAMP and MAPK/ERK activation",
+      "biological_model": "hemangioma-derived stem cells (cell model)",
+      "endpoint": "cAMP level and ERK phosphorylation after propranolol treatment",
+      "finding": "Propranolol reduced agonist-induced cAMP and ERK activation.",
+      "proposed_direction": "supports",
+      "supporting_text": "Mock passage: propranolol treatment reduced agonist-induced cAMP accumulation and ERK phosphorylation in HemSCs.",
+      "evidence_class": "extracted_literature",
+      "mapping": {
+        "method": "keyword",
+        "matched_terms": [
+          "beta-adrenergic",
+          "adrenergic receptor",
+          "camp",
+          "mapk",
+          "erk"
+        ]
+      },
+      "extraction_review_status": "reviewed",
+      "bridge_review_status": "needs_review"
+    },
+    {
+      "node_id": "vegf_mechanism",
+      "node_name": "VEGF / Anti-Angiogenic Mechanism",
+      "node_question": "Is VEGF suppression a major explanation for the clinical effect?",
+      "record_id": "mock-02",
+      "pmid": "MOCK-0002",
+      "pmcid": null,
+      "publication_year": 2012,
+      "experiment": "VEGF secretion measured after propranolol exposure",
+      "biological_model": "endothelial cell culture",
+      "endpoint": "VEGF concentration in conditioned medium",
+      "finding": "VEGF changes were small and not consistent across donors.",
+      "proposed_direction": "inconclusive",
+      "supporting_text": "Mock passage: VEGF levels varied across donors without a consistent reduction.",
+      "evidence_class": "extracted_literature",
+      "mapping": {
+        "method": "keyword",
+        "matched_terms": [
+          "vegf"
+        ]
+      },
+      "extraction_review_status": "reviewed",
+      "bridge_review_status": "needs_review"
+    },
+    {
+      "node_id": "in_vivo_effect",
+      "node_name": "In-Vivo Disease-Relevant Effect",
+      "node_question": "Does the effect reduce disease-relevant vessel formation in vivo?",
+      "record_id": "mock-03",
+      "pmid": "MOCK-0003",
+      "pmcid": null,
+      "publication_year": 2014,
+      "experiment": "Patient-derived cell xenograft vessel-formation assay",
+      "biological_model": "mouse model",
+      "endpoint": "blood vessel density in xenograft implants",
+      "finding": "Treated implants formed fewer vessels than controls.",
+      "proposed_direction": "supports",
+      "supporting_text": "Mock passage: implants from treated mice showed reduced vessel density compared with controls.",
+      "evidence_class": "extracted_literature",
+      "mapping": {
+        "method": "keyword",
+        "matched_terms": [
+          "xenograft",
+          "mouse model"
+        ]
+      },
+      "extraction_review_status": "unreviewed",
+      "bridge_review_status": "needs_review"
+    },
+    {
+      "node_id": "safety",
+      "node_name": "Pediatric Safety and Tolerability",
+      "node_question": "Is an effective regimen manageable with appropriate restrictions and monitoring?",
+      "record_id": "mock-04",
+      "pmid": "MOCK-0004",
+      "pmcid": null,
+      "publication_year": 2010,
+      "experiment": "Retrospective review of adverse events during oral treatment",
+      "biological_model": "human infants",
+      "endpoint": "incidence of hypoglycemia, bradycardia, and hypotension",
+      "finding": "Adverse events were uncommon and managed with monitoring.",
+      "proposed_direction": "supports",
+      "supporting_text": "Mock passage: hypoglycemia and bradycardia were infrequent and resolved with dose adjustment and monitoring.",
+      "evidence_class": "extracted_literature",
+      "mapping": {
+        "method": "keyword",
+        "matched_terms": [
+          "hypoglycemia",
+          "bradycardia",
+          "hypotension"
+        ]
+      },
+      "extraction_review_status": "reviewed",
+      "bridge_review_status": "needs_review"
+    },
+    {
+      "node_id": "sox18",
+      "node_name": "SOX18 Mechanism",
+      "node_question": "Does R(+) propranolol interfere with SOX18 function?",
+      "record_id": "mock-07",
+      "pmid": "MOCK-0007",
+      "pmcid": null,
+      "publication_year": 2016,
+      "experiment": "Transcription factor reporter assay",
+      "biological_model": "cell model",
+      "endpoint": "reporter activity",
+      "finding": "Reporter activity decreased.",
+      "proposed_direction": "supports",
+      "supporting_text": "Mock passage: reporter activity was reduced by the R(+) enantiomer.",
+      "evidence_class": "extracted_literature",
+      "mapping": {
+        "method": "manual",
+        "matched_terms": []
+      },
+      "extraction_review_status": "reviewed",
+      "bridge_review_status": "needs_review"
+    }
+  ],
+  "unmapped": [
+    {
+      "record_id": "mock-05",
+      "experiment": "Endothelial differentiation assay with cAMP readout",
+      "reason": "ambiguous: equally matches beta_mechanism, cellular_effect",
+      "possible_nodes": [
+        "beta_mechanism",
+        "cellular_effect"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "record_id": "mock-06",
+      "reasons": [
+        "missing supporting_text"
+      ]
+    }
+  ],
+  "is_mock": true
+}
