@@ -34,6 +34,12 @@ SCENARIO_FILES = {
     "sildenafil": PROJECT_ROOT / "data" / "sildenafil-fgr-scenario.json",
 }
 
+# Candidate literature evidence written by evidence_extraction/bridge.py.
+# Read-only and display-only: never applied to the scenario or passed to the planner.
+LITERATURE_FILES = {
+    "propranolol": PROJECT_ROOT / "evidence_extraction" / "examples" / "pubmed_candidate_evidence.json",
+}
+
 sessions = {}
 sessions_lock = Lock()
 
@@ -89,6 +95,9 @@ class PlannerRequestHandler(BaseHTTPRequestHandler):
             return
         if parsed_url.path == "/api/explain":
             self.handle_explanation_get(parsed_url)
+            return
+        if parsed_url.path == "/api/literature":
+            self.handle_literature_get(parsed_url)
             return
 
         path_parts = parsed_url.path.strip("/").split("/")
@@ -159,6 +168,57 @@ class PlannerRequestHandler(BaseHTTPRequestHandler):
         self.send_json(
             200,
             get_planner_state(scenario, scenario_key),
+        )
+
+    def handle_literature_get(self, parsed_url):
+        scenario_key = self.get_scenario_key_from_query(parsed_url)
+        scenario = self.load_scenario_by_key(scenario_key)
+
+        if scenario is None:
+            self.send_json(
+                400,
+                {
+                    "error": "Unknown scenario",
+                    "allowed_scenarios": sorted(SCENARIO_FILES),
+                },
+            )
+            return
+
+        literature_path = LITERATURE_FILES.get(scenario_key)
+        if literature_path is None or not literature_path.exists():
+            self.send_json(200, {"scenario": scenario_key, "available": False})
+            return
+
+        try:
+            with open(literature_path, encoding="utf-8") as literature_file:
+                literature = json.load(literature_file)
+        except (OSError, json.JSONDecodeError) as error:
+            self.send_json(500, {"error": "Could not read literature file: " + str(error)})
+            return
+
+        # Only serve candidates generated against this exact scenario.
+        if literature.get("scenario_id") != scenario.get("scenario_id"):
+            self.send_json(
+                200,
+                {
+                    "scenario": scenario_key,
+                    "available": False,
+                    "reason": "candidate file was generated for a different scenario",
+                },
+            )
+            return
+
+        self.send_json(
+            200,
+            {
+                "scenario": scenario_key,
+                "available": True,
+                "generated_at": literature.get("generated_at"),
+                "note": literature.get("note"),
+                "counts": literature.get("counts"),
+                "candidates": literature.get("candidates", []),
+                "unmapped": literature.get("unmapped", []),
+            },
         )
 
     def handle_explanation_get(self, parsed_url):
@@ -377,6 +437,7 @@ def main():
     print("  POST /api/sessions/{session_id}/result")
     print("  POST /api/sessions/{session_id}/reveal-historical-result")
     print("  GET  /api/explain?scenario=demo|propranolol|propranolol-v1|xanomeline|sildenafil")
+    print("  GET  /api/literature?scenario=propranolol")
     server.serve_forever()
 
 

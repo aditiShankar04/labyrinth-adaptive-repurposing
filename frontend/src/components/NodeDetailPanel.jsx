@@ -28,7 +28,59 @@ function EvidenceGroup({ title, items }) {
   )
 }
 
-function NodeDetailPanel({ node, nodeById, experiments, recommendedExperimentId, onSelectNode, onClose }) {
+const pubmedUrl = (pmid) => `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`
+
+function LiteratureCandidates({ literature }) {
+  const candidates = literature?.candidates ?? []
+  const unmapped = literature?.unmapped ?? []
+  if (!candidates.length && !unmapped.length) return null
+  return (
+    <details className="evidence literature">
+      <summary>
+        literature candidates <span className="literature-count mono">{candidates.length}</span>
+      </summary>
+      <p className="literature-note">
+        extracted from published papers. awaiting scientist review; not used by the planner.
+        may reveal how the historical program turned out.
+      </p>
+      <ul className="literature-list">
+        {candidates.map((candidate) => (
+          <li key={candidate.record_id}>
+            <div className="literature-meta">
+              <span className={`literature-direction direction-${candidate.proposed_direction}`}>
+                {candidate.proposed_direction}
+              </span>
+              {candidate.pmid ? (
+                <a href={pubmedUrl(candidate.pmid)} target="_blank" rel="noreferrer" className="mono">
+                  PMID {candidate.pmid}
+                </a>
+              ) : null}
+              {candidate.publication_year ? <span className="mono">{candidate.publication_year}</span> : null}
+              <span className="literature-review">needs review</span>
+            </div>
+            <p className="literature-finding">{candidate.finding}</p>
+            {candidate.supporting_text ? (
+              <blockquote className="literature-quote">{candidate.supporting_text}</blockquote>
+            ) : null}
+            <p className="literature-model">
+              {candidate.biological_model}{candidate.endpoint ? ` · ${candidate.endpoint}` : ''}
+            </p>
+          </li>
+        ))}
+      </ul>
+      {unmapped.length ? (
+        <div className="evidence-group">
+          <h4>could also belong here (unassigned)</h4>
+          <ul>
+            {unmapped.map((record) => <li key={record.record_id}>{record.experiment}</li>)}
+          </ul>
+        </div>
+      ) : null}
+    </details>
+  )
+}
+
+function NodeDetailPanel({ node, nodeById, experiments, recommendedExperimentId, literature, onSelectNode, onClose }) {
   if (!node) return null
 
   const confidencePercent = Math.round(node.confidence * 100)
@@ -110,6 +162,8 @@ function NodeDetailPanel({ node, nodeById, experiments, recommendedExperimentId,
           <EvidenceGroup title="gaps" items={node.evidence.gaps} />
         </details>
       )}
+
+      <LiteratureCandidates literature={literature} />
     </section>
   )
 }

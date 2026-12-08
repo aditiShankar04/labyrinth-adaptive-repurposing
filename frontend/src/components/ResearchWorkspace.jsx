@@ -16,6 +16,22 @@ import useReducedMotion from '../hooks/useReducedMotion.js'
 
 const nodeTypes = { decision: DecisionNode }
 const DOCK_TRANSITION_MS = 460
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? ''
+
+// Candidate literature from evidence_extraction (display only; never sent to the planner).
+function useLiteratureCandidates(scenarioKey) {
+  const [loaded, setLoaded] = useState({ key: null, data: null })
+  useEffect(() => {
+    if (!scenarioKey) return undefined
+    let cancelled = false
+    fetch(`${API_BASE_URL}/api/literature?scenario=${encodeURIComponent(scenarioKey)}`)
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => { if (!cancelled) setLoaded({ key: scenarioKey, data: data?.available ? data : null }) })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [scenarioKey])
+  return loaded.key === scenarioKey ? loaded.data : null
+}
 const FIT_OPTIONS = { padding: 0.18 }
 
 // Only a revealed historical result gets a card, and it shows only what was observed.
@@ -130,6 +146,13 @@ function ResearchWorkspace({
     [scenario, recommendedNodeId, selectedNodeId, weakNodeIds, projected, mutedNodes, change],
   )
   const shownNode = nodeById[selectedNodeId ?? lastShownId]
+  const literature = useLiteratureCandidates(isPreview ? null : plannerState?.scenario?.key)
+  const shownLiterature = shownNode && literature
+    ? {
+      candidates: literature.candidates.filter((candidate) => candidate.node_id === shownNode.id),
+      unmapped: literature.unmapped.filter((record) => record.possible_nodes?.includes(shownNode.id)),
+    }
+    : null
   const shownExperiments = shownNode
     ? (scenario.experiments ?? []).filter((experiment) => experiment.tests_node === shownNode.id)
     : []
@@ -291,6 +314,7 @@ function ResearchWorkspace({
               nodeById={nodeById}
               experiments={shownExperiments}
               recommendedExperimentId={topRankedExperiment?.experiment.id}
+              literature={shownLiterature}
               onSelectNode={selectNode}
               onClose={closeDetails}
             />

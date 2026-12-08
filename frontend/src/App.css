@@ -116,6 +116,18 @@
 .evidence summary { cursor: pointer; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--accent-strong); }
 .evidence-group h4 { margin: 10px 0 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink-muted); }
 .evidence-group ul { padding-left: 18px; margin: 0; }
+.literature-count { margin-left: 4px; padding: 0 5px; border-radius: 4px; background: var(--accent-soft); font-weight: 500; }
+.literature-note { margin: 8px 0 0; font-size: 12px; line-height: 1.45; color: var(--ink-muted); }
+.literature-list { display: grid; gap: 8px; padding: 0; margin: 10px 0 0; list-style: none; }
+.literature-list li { display: grid; gap: 5px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(251, 249, 243, 0.55); }
+.literature-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 12px; color: var(--ink-muted); }
+.literature-meta a { color: var(--accent-strong); }
+.literature-direction { padding: 1px 6px; border-radius: 4px; font-weight: 600; background: var(--accent-soft); color: var(--accent-strong); }
+.literature-direction.direction-contradicts { background: rgba(156, 58, 48, 0.1); color: #9c3a30; }
+.literature-review { margin-left: auto; font-style: italic; }
+.literature-finding { margin: 0; font-size: 13.5px; line-height: 1.45; }
+.literature-quote { margin: 0; padding-left: 10px; border-left: 2px solid rgba(59, 79, 196, 0.35); font-size: 12.5px; line-height: 1.45; color: var(--ink-muted); }
+.literature-model { margin: 0; font-size: 12px; color: var(--ink-muted); }
 .update-panel, .session-ended, .workspace-error { position: absolute; left: 28px; bottom: 18px; z-index: 6; width: min(430px, calc(100% - 390px)); max-height: calc(45% - 18px); overflow-y: auto; padding: 13px 15px; border: 1px solid rgba(25, 22, 47, 0.18); border-radius: 10px; background: rgba(251, 249, 243, 0.92); box-shadow: 0 10px 28px rgba(25, 22, 47, 0.08); }
 .update-panel h3 { margin-top: 4px; font-size: 15px; font-weight: 500; }
 .update-panel p { margin-top: 5px; font-size: 13px; color: var(--ink-muted); line-height: 1.4; }
