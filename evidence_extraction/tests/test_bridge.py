@@ -39,6 +39,32 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(candidate["mapping"]["method"], "keyword")
         self.assertEqual(candidate["bridge_review_status"], "needs_review")
 
+    def test_passage_id_and_intervention_survive_bridge(self):
+        result = self.run_bridge([make_record(
+            passage_id="PMC123:p4",
+            intervention="isoprenaline",
+        )])
+        candidate = result["candidates"][0]
+
+        self.assertEqual(candidate["passage_id"], "PMC123:p4")
+        self.assertEqual(candidate["intervention"], "isoprenaline")
+
+    def test_older_record_without_intervention_still_maps(self):
+        result = self.run_bridge([make_record()])
+        candidate = result["candidates"][0]
+
+        self.assertIn("intervention", candidate)
+        self.assertIsNone(candidate["intervention"])
+        self.assertEqual(candidate["bridge_review_status"], "needs_review")
+
+    def test_keyword_mapping_remains_pending_review_not_approval(self):
+        result = self.run_bridge([make_record(experiment="cAMP signaling assay")])
+        candidate = result["candidates"][0]
+
+        self.assertEqual(candidate["mapping"]["method"], "keyword")
+        self.assertEqual(candidate["bridge_review_status"], "needs_review")
+        self.assertIn("both the node mapping and proposed direction require review", result["note"])
+
     def test_manual_node_id_overrides_keywords(self):
         result = self.run_bridge([make_record(node_id="sox18")])
 

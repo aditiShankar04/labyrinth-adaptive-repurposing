@@ -1,0 +1,25 @@
+{
+  "is_mock": false,
+  "description": "One manually curated source-grounding smoke-test record from a real retrieved PubMed/PMC passage. This record is not scientist-approved and should remain in human review.",
+  "records": [
+    {
+      "record_id": "pmid26574555-p22-01",
+      "pmid": "26574555",
+      "pmcid": "PMC4704871",
+      "passage_id": "PMC4704871:p22",
+      "publication_date": "2016-Jan",
+      "biological_model": "HemSCs",
+      "experiment": "Dose-response cAMP assay in HemSCs treated with propranolol",
+      "endpoint": "cAMP levels",
+      "finding": "Increasing doses of propranolol steadily decreased cAMP levels over a 7-log dose range.",
+      "outcome_label": "supportive",
+      "supporting_text": "In contrast, increasing doses of propranolol steadily decreased the cAMP levels over a 7-log dose range, with significance observed at 10−10 M and maximum suppression reached at 100 nM (10−7 M) propranolol (Fig. 2A).",
+      "conditions": {
+        "dose_range": "7-log dose range",
+        "minimum_significant_dose": "10−10 M",
+        "maximum_suppression": "100 nM (10−7 M) propranolol"
+      },
+      "review_status": "unreviewed"
+    }
+  ]
+}

@@ -110,8 +110,10 @@ def build_candidate(record, node, how, matched_terms):
         "record_id": record["record_id"],
         "pmid": record.get("pmid"),
         "pmcid": record.get("pmcid"),
+        "passage_id": record.get("passage_id"),
         "publication_year": publication_year(record),
         "experiment": record["experiment"],
+        "intervention": record.get("intervention"),
         "biological_model": record.get("biological_model") or "not reported",
         "endpoint": record.get("endpoint") or "not reported",
         "finding": record.get("finding") or "not reported",
@@ -205,7 +207,9 @@ def bridge_records(records, scenario, node_map, generated_at=None):
         "generated_at": generated_at,
         "note": (
             "Candidate evidence for scientist review. Not applied to the scenario "
-            "and not visible to the planner. Absence of a finding is not a negative result."
+            "and not visible to the planner. Absence of a finding is not a negative result. "
+            "Keyword mapping proposes a relevant node only; both the node mapping and "
+            "proposed direction require review and are not scientific approval."
         ),
         "counts": {
             "records": len(records),

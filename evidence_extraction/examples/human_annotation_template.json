@@ -1,0 +1,38 @@
+{
+  "description": "Human annotation template for a small passage-level extraction evaluation. Fill this manually before inspecting model outputs. Do not use LLM-generated answers as reference labels.",
+  "instructions": [
+    "Annotate approximately 10-15 passages from 3-5 retrieved papers.",
+    "Use one passage_annotation per source passage.",
+    "Set relevant_experimental_finding_present to yes only when the passage explicitly reports an experimental finding.",
+    "Use no for irrelevant/background/method-only passages or passages without a reported finding.",
+    "Use not reported for fields that are absent from the passage; do not convert missing information into a negative finding.",
+    "Allow multiple entries in findings when one passage explicitly reports multiple findings.",
+    "Copy supporting_text exactly from the source passage for each finding."
+  ],
+  "allowed_outcome_labels": [
+    "supportive",
+    "contradictory",
+    "mixed_inconclusive",
+    "not_determinable"
+  ],
+  "passage_annotations": [
+    {
+      "pmid": "",
+      "passage_id": "",
+      "relevant_experimental_finding_present": "yes/no",
+      "findings": [
+        {
+          "intervention": "",
+          "biological_model": "",
+          "experiment": "",
+          "endpoint": "",
+          "finding": "",
+          "outcome_label": "",
+          "supporting_text": "",
+          "reviewer_notes": ""
+        }
+      ],
+      "reviewer_notes": ""
+    }
+  ]
+}

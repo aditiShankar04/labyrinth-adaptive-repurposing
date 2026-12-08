@@ -10,8 +10,8 @@ PubMed / PMC     LLM records          quote + schema checks     node mapping
 | Step | Status |
 |---|---|
 | `retrieve.py`: PubMed search, PMC full text, section-labeled passages | done |
-| `extract.py`: basic and grounded LLM extraction into records | to do |
-| `validate.py`: schema checks, quotes must appear in the cited passage | to do |
+| `extract.py`: one-passage-at-a-time grounded LLM candidate records | MVP |
+| `validate.py`: schema checks, quotes must appear in the cited passage | source-grounding done |
 | `evaluate.py`: basic vs grounded against hand annotations | to do |
 | `bridge.py`: records → scenario nodes, for review | done |
 
@@ -49,6 +49,8 @@ The bridge only **proposes**. It writes a separate candidate-evidence file and:
 - never changes a node's status or confidence
 - never sends anything to the planner, so extracted literature cannot leak outcomes into a historical replay
 - marks every candidate `bridge_review_status: needs_review` for a scientist to accept or reject
+- preserves source `passage_id` and optional `intervention` when present
+- preserves `proposed_direction` for compatibility, but this is not scientific approval; both mapping and direction require review
 
 ### Run the bridge
 
@@ -68,6 +70,36 @@ python3 -m unittest discover -s evidence_extraction/tests -t .
 
 `examples/mock_records.json` is **invented test data** (`MOCK-` identifiers, made-up passages), not real papers. Replace it with real extraction output.
 
+## Extraction MVP
+
+`extract.py` reads retrieved `papers/PMID*.json` files, sends one passage per LLM request, writes candidate records, and includes the existing source-grounding validation report. It never calls `bridge.py`, edits scenario JSON, changes node status or confidence, or sends candidates to the planner.
+
+```bash
+python3 evidence_extraction/extract.py \
+  --corpus evidence_extraction/corpus/propranolol-ih \
+  --out evidence_extraction/examples/llm_candidate_records.json \
+  --report evidence_extraction/examples/llm_extraction_report.json \
+  --model <model ID> \
+  --max-passages 5
+```
+
+For a reproducible one-passage smoke test, add filters:
+
+```bash
+python3 evidence_extraction/extract.py \
+  --corpus <retrieved corpus directory> \
+  --out /tmp/llm_candidate_records.json \
+  --report /tmp/llm_extraction_report.json \
+  --model <model ID> \
+  --pmid 26574555 \
+  --passage-id PMC4704871:p22 \
+  --max-passages 1
+```
+
+The extractor uses `GROQ_API_KEY` from the environment and does not print it. `--model` is required so runs record the model ID explicitly. API errors, malformed model JSON, and truncated outputs produce report errors and no fallback records for that passage.
+
+The LLM is instructed to return zero records when a passage does not explicitly describe a relevant experimental finding. The extractor assigns `record_id`, `pmid`, `pmcid`, `passage_id`, and `review_status: unreviewed` programmatically, so it does not trust model-generated provenance or approval status. The optional `intervention` field should name the intervention actually tested in the passage, such as isoprenaline or propranolol, only when explicitly reported; it must not default to the scenario drug.
+
 ## Input: extracted records
 
 A JSON list of records, or an object with a `records` list. One record per reported experiment, following the extraction schema in the project plan.
@@ -75,13 +107,79 @@ A JSON list of records, or an object with a `records` list. One record per repor
 | Field | Required | Notes |
 |---|---|---|
 | `record_id` | yes | Unique per record |
-| `pmid` or `pmcid` | yes | Provenance |
+| `pmid` | yes | Source paper in the retrieved corpus |
+| `passage_id` | yes for `validate.py` | Source passage within `papers/PMID<pmid>.json`; required for source-grounding validation |
+| `pmcid` | no | Additional provenance when available |
 | `experiment` | yes | Reported assay or intervention |
 | `outcome_label` | yes | `supportive`, `contradictory`, `mixed_inconclusive`, or `not_determinable`, relative to the stated endpoint |
 | `supporting_text` | yes | Exact source passage |
-| `endpoint`, `biological_model`, `finding`, `conditions`, `publication_date` | no | Missing values become `not reported` |
+| `endpoint`, `biological_model`, `intervention`, `finding`, `conditions`, `publication_date` | no | Missing values become `not reported`; `intervention` is the explicitly tested intervention, not the scenario drug by default |
 | `review_status` | no | `rejected` records are excluded |
 | `node_id` | no | Manual mapping that overrides keyword matching |
+
+## Source-grounding validation
+
+`validate.py` checks extracted records against retrieved paper files before they are bridged to scenario nodes. It writes a separate report and never edits input records, retrieved papers, scenario JSON, node status, confidence, or planner state.
+
+```bash
+python3 evidence_extraction/validate.py \
+  --records evidence_extraction/examples/pubmed_records.json \
+  --corpus evidence_extraction/corpus/propranolol-ih \
+  --out evidence_extraction/examples/pubmed_validation_report.json
+```
+
+The validator accepts the same record-file shape as the bridge: a JSON list, or an object with a `records` list. For each record it checks:
+
+- Required fields have the expected type and are not empty: `record_id`, `pmid`, `passage_id`, `experiment`, `outcome_label`, and `supporting_text`.
+- `outcome_label` is one of `supportive`, `contradictory`, `mixed_inconclusive`, or `not_determinable`.
+- `record_id` is not duplicated within the record file.
+- `pmid` identifies a paper present in the supplied retrieved corpus.
+- `passage_id` exists within that PMID's paper JSON.
+- `supporting_text` occurs inside that cited passage after whitespace normalization only.
+
+Quote matching is exact substring matching after collapsing whitespace. It does not use fuzzy matching, an LLM, or semantic similarity. The report preserves the original `supporting_text` and the cited source passage text when available.
+
+Missing optional scientific fields such as `endpoint`, `biological_model`, `finding`, `conditions`, and `publication_date` are warnings, not errors. They stay missing; the validator does not invent biological models, doses, concentrations, sample sizes, costs, time estimates, QC verdicts, planner actions, or conclusions from an abstract.
+
+The output report uses `source_grounding_passed`. This means only that the record structure is valid and the quoted text is located in the cited passage. It is not `scientifically_verified`, does not prove that the quote supports every extracted field, does not validate the outcome interpretation, and does not assess study reliability. Human review remains separate.
+
+Existing hand-written example records were created before `passage_id` was required, so they may fail source-grounding validation until explicit passage provenance is added. Do not automatically rewrite them; use the report to identify missing provenance.
+
+## Small Extraction Evaluation Pilot
+
+Use `examples/human_annotation_template.json` for manual reference labels. This is a small workflow for prompt and pipeline evaluation, not proof of generalization.
+
+Recommended protocol:
+
+- Select approximately 10-15 passages from 3-5 retrieved papers.
+- Include supportive, negative or mixed, and irrelevant/background passages where available.
+- Manually annotate passages before inspecting model outputs.
+- Separate prompt-development passages from held-out evaluation passages.
+- Allow multiple findings per passage when the passage explicitly reports multiple experimental findings.
+- Distinguish `not reported` from a negative experimental finding. Missing intervention, model, endpoint, dose, or conditions should stay missing or `not reported`.
+- Evaluate quote grounding separately from scientific field correctness. `validate.py` checks whether the quote appears in the cited passage; it does not verify that every extracted scientific field is correct.
+- Report missed findings, unsupported extractions, incorrect interventions, incorrect biological models/endpoints, invalid outcome labels, and quote-grounding failures separately.
+- Treat bridge keyword mapping as a node suggestion for review, not scientific approval or evidence-map application.
+
+Suggested pilot commands, with outputs outside the repo:
+
+```bash
+python3 evidence_extraction/extract.py \
+  --corpus <retrieved corpus directory> \
+  --out /tmp/labyrinth-eval/candidate_records.json \
+  --report /tmp/labyrinth-eval/extraction_report.json \
+  --model qwen/qwen3.8-27b \
+  --max-passages 15
+
+python3 evidence_extraction/validate.py \
+  --records /tmp/labyrinth-eval/candidate_records.json \
+  --corpus <retrieved corpus directory> \
+  --out /tmp/labyrinth-eval/validation_report.json
+
+python3 evidence_extraction/bridge.py \
+  --records /tmp/labyrinth-eval/candidate_records.json \
+  --out /tmp/labyrinth-eval/candidate_evidence.json
+```
 
 ## How a record is mapped
 
