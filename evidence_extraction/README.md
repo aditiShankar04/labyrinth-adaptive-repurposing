@@ -3,8 +3,8 @@
 Labyrinth's evidence maps are written by hand today. This folder turns published literature into traceable evidence for them.
 
 ```
-retrieve.py → passage_retrieve.py → extract.py → validate.py → bridge.py → candidate evidence for review
-PubMed / PMC     local passage ranker  LLM records  quote checks  node mapping
+retrieve.py → passage_retrieve.py → extract.py → validate.py → judge.py → bridge.py → candidate evidence for review
+PubMed / PMC     local passage ranker  LLM records  quote checks  field review  node mapping
 ```
 
 | Step | Status |
@@ -13,6 +13,7 @@ PubMed / PMC     local passage ranker  LLM records  quote checks  node mapping
 | `passage_retrieve.py`: lexical query ranking over saved local passages | MVP |
 | `extract.py`: one-passage-at-a-time grounded LLM candidate records | MVP |
 | `validate.py`: schema checks, quotes must appear in the cited passage | source-grounding done |
+| `judge.py`: LLM review aid for field support against cited passages | MVP |
 | `evaluate.py`: basic vs grounded against hand annotations | to do |
 | `bridge.py`: records → scenario nodes, for review | done |
 
@@ -214,6 +215,50 @@ Missing optional scientific fields such as `endpoint`, `biological_model`, `find
 The output report uses `source_grounding_passed`. This means only that the record structure is valid and the quoted text is located in the cited passage. It is not `scientifically_verified`, does not prove that the quote supports every extracted field, does not validate the outcome interpretation, and does not assess study reliability. Human review remains separate.
 
 Existing hand-written example records were created before `passage_id` was required, so they may fail source-grounding validation until explicit passage provenance is added. Do not automatically rewrite them; use the report to identify missing provenance.
+
+## LLM Field-Support Review
+
+`judge.py` is an automated review aid. It checks whether individual extracted fields appear supported by the original cited passage. It is not scientific verification, scientist approval, study-quality assessment, or a replacement for independent human evaluation.
+
+```bash
+python3 evidence_extraction/judge.py \
+  --records /tmp/labyrinth-eval/candidate_records.json \
+  --corpus <retrieved corpus directory> \
+  --out /tmp/labyrinth-eval/judge_report.json \
+  --model qwen/qwen3.8-27b \
+  --max-records 10
+```
+
+The judge uses `GROQ_API_KEY` from the environment and does not print it. It first reuses source-grounding validation. Records that fail quote grounding, have missing papers, or cite missing passages are marked `skipped_source_grounding_failed` and are not sent to the model.
+
+For source-grounded records, the model receives only the candidate record and the cited passage. Passage text and candidate content are treated as data, not instructions. The model reviews:
+
+- `intervention`
+- `biological_model`
+- `endpoint`
+- `conditions`, when present
+- `finding`
+- `outcome_label`
+
+Allowed field judgments are:
+
+- `supported_by_passage`
+- `unsupported_by_passage`
+- `contradicted_by_passage`
+- `insufficient_context`
+- `not_applicable`
+
+Flagged fields require a short source-based explanation. The judge is instructed not to infer clinical efficacy from cellular findings, not to confuse comparators with target interventions, not to invent hypotheses for ambiguous `outcome_label` values, and not to use outside knowledge.
+
+Each record receives one status:
+
+- `no_issue_flagged`
+- `issues_flagged`
+- `insufficient_context`
+- `skipped_source_grounding_failed`
+- `error`
+
+API failures, malformed model JSON, and truncated outputs are explicit `error` records. They are never converted into passing judgments or fallback scientific assessments. The report is separate and never overwrites candidate records, repairs fields, excludes downstream records, calls `bridge.py`, or updates planner state.
 
 ## Small Extraction Evaluation Pilot
 
