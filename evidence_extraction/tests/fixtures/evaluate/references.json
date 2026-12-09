@@ -1,0 +1,43 @@
+{
+  "passage_annotations": [
+    {
+      "pmid": "111",
+      "pmcid": "PMC111",
+      "passage_id": "PMC111:p1",
+      "relevant_experimental_finding_present": "yes",
+      "findings": [
+        {
+          "finding_id": "ref-1",
+          "intervention": "propranolol",
+          "biological_model": "HemSCs",
+          "experiment": "cAMP assay",
+          "endpoint": "cAMP levels",
+          "finding": "Propranolol decreased cAMP.",
+          "outcome_label": "supportive",
+          "supporting_text": "Propranolol decreased cAMP in HemSCs.",
+          "reviewer_notes": ""
+        },
+        {
+          "finding_id": "ref-2",
+          "intervention": "isoprenaline",
+          "biological_model": "HemSCs",
+          "experiment": "cAMP assay",
+          "endpoint": "cAMP levels",
+          "finding": "Isoprenaline increased cAMP.",
+          "outcome_label": "supportive",
+          "supporting_text": "Isoprenaline increased cAMP in HemSCs.",
+          "reviewer_notes": ""
+        }
+      ],
+      "reviewer_notes": ""
+    },
+    {
+      "pmid": "222",
+      "pmcid": "PMC222",
+      "passage_id": "PMC222:p1",
+      "relevant_experimental_finding_present": "no",
+      "findings": [],
+      "reviewer_notes": "background only"
+    }
+  ]
+}

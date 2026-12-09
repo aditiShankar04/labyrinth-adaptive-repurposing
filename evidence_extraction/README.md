@@ -231,6 +231,70 @@ Recommended protocol:
 - Report missed findings, unsupported extractions, incorrect interventions, incorrect biological models/endpoints, invalid outcome labels, and quote-grounding failures separately.
 - Treat bridge keyword mapping as a node suggestion for review, not scientific approval or evidence-map application.
 
+### Offline Extraction Evaluation
+
+`evaluate.py` evaluates extraction records against independently created human annotations. It does not run extraction, call an LLM, judge semantic equivalence automatically, or generate reference answers.
+
+Human reference annotations must be written before inspecting model predictions. After predictions exist, a reviewer creates a separate one-to-one matching worksheet. A match means the same underlying experimental finding, even if wording differs or an extracted field is wrong. Field correctness is judged separately by the reviewer.
+
+Prepare a blank matching worksheet:
+
+```bash
+python3 evidence_extraction/evaluate.py prepare-review \
+  --predictions /tmp/labyrinth-eval/candidate_records.json \
+  --references evaluation/evidence_extraction_pilot/human_annotations.json \
+  --out /tmp/labyrinth-eval/matching_review.json
+```
+
+Score a completed worksheet:
+
+```bash
+python3 evidence_extraction/evaluate.py score-review \
+  --predictions /tmp/labyrinth-eval/candidate_records.json \
+  --references evaluation/evidence_extraction_pilot/human_annotations.json \
+  --review /tmp/labyrinth-eval/matching_review.json \
+  --validation-report /tmp/labyrinth-eval/validation_report.json \
+  --out /tmp/labyrinth-eval/evaluation_report.json
+```
+
+The worksheet groups predictions and reference findings by `pmid` and `passage_id` and contains blank review fields:
+
+```json
+{
+  "pmid": "...",
+  "passage_id": "...",
+  "predictions": [{"record_id": "..."}],
+  "reference_findings": [{"finding_id": "..."}],
+  "review": {
+    "review_complete": false,
+    "matches": [{"prediction_record_id": "", "reference_finding_id": "", "field_judgments": {"intervention": "", "biological_model": "", "endpoint": "", "outcome_label": "", "finding": ""}}],
+    "unmatched_prediction_record_ids": [],
+    "unmatched_reference_finding_ids": []
+  }
+}
+```
+
+If a human finding has `finding_id`, the evaluator uses it. Otherwise it derives `ref-<pmid>-<passage_id-slug>-<1-based-index>` from annotation order. This preserves compatibility with the existing annotation template without editing held-out annotations.
+
+Scoring requires every evaluated passage to have `review_complete: true`. Unreviewed predictions do not silently become false positives, and unreviewed reference findings do not silently become false negatives. Incomplete review produces an error rather than headline metrics.
+
+Finding-level metrics use explicit human review decisions:
+
+- TP = matched finding pairs
+- FP = explicitly unmatched predictions
+- FN = explicitly unmatched reference findings
+- precision = TP / (TP + FP)
+- recall = TP / (TP + FN)
+- F1 = 2TP / (2TP + FP + FN)
+
+Undefined denominators are reported as `null` with an explanatory note. They are not treated as perfect performance.
+
+For matched findings, reviewers label `intervention`, `biological_model`, `endpoint`, `outcome_label`, and `finding` as `correct`, `incorrect`, or `not_assessable`. Field accuracy is computed only over assessable judgments. The evaluator does not use string equality or an LLM judge for scientific field correctness.
+
+Source-grounding validation remains separate. Passing quote validation is not scientific verification, and failed-grounding predictions are not automatically removed from primary extraction metrics because that could inflate performance. The optional validation report is summarized separately and checked against prediction record IDs.
+
+This evaluator measures extraction on supplied passages. It does not evaluate PubMed coverage, local passage retrieval quality, evidence-map bridge correctness, or generalization. No actual performance results exist until human annotations and matching review are completed.
+
 Suggested pilot commands, with outputs outside the repo:
 
 ```bash

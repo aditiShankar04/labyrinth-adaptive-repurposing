@@ -1,0 +1,52 @@
+{
+  "worksheet_type": "extraction_matching_review_v1",
+  "passages": [
+    {
+      "pmid": "111",
+      "passage_id": "PMC111:p1",
+      "predictions": [
+        {"record_id": "pred-1"},
+        {"record_id": "pred-2"}
+      ],
+      "reference_findings": [
+        {"finding_id": "ref-1"},
+        {"finding_id": "ref-2"}
+      ],
+      "review": {
+        "review_complete": true,
+        "matches": [
+          {
+            "prediction_record_id": "pred-1",
+            "reference_finding_id": "ref-1",
+            "field_judgments": {
+              "intervention": "correct",
+              "biological_model": "correct",
+              "endpoint": "correct",
+              "outcome_label": "correct",
+              "finding": "correct"
+            },
+            "reviewer_notes": "same finding"
+          }
+        ],
+        "unmatched_prediction_record_ids": ["pred-2"],
+        "unmatched_reference_finding_ids": ["ref-2"],
+        "reviewer_notes": ""
+      }
+    },
+    {
+      "pmid": "222",
+      "passage_id": "PMC222:p1",
+      "predictions": [
+        {"record_id": "pred-3"}
+      ],
+      "reference_findings": [],
+      "review": {
+        "review_complete": true,
+        "matches": [],
+        "unmatched_prediction_record_ids": ["pred-3"],
+        "unmatched_reference_finding_ids": [],
+        "reviewer_notes": "no reference finding in this passage"
+      }
+    }
+  ]
+}

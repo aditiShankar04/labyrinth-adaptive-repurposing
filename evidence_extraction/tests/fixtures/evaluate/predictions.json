@@ -1,0 +1,43 @@
+{
+  "records": [
+    {
+      "record_id": "pred-1",
+      "pmid": "111",
+      "pmcid": "PMC111",
+      "passage_id": "PMC111:p1",
+      "intervention": "propranolol",
+      "biological_model": "HemSCs",
+      "experiment": "cAMP assay",
+      "endpoint": "cAMP levels",
+      "finding": "Propranolol decreased cAMP.",
+      "outcome_label": "supportive",
+      "supporting_text": "Propranolol decreased cAMP in HemSCs."
+    },
+    {
+      "record_id": "pred-2",
+      "pmid": "111",
+      "pmcid": "PMC111",
+      "passage_id": "PMC111:p1",
+      "intervention": "atenolol",
+      "biological_model": "HemSCs",
+      "experiment": "cAMP assay",
+      "endpoint": "cAMP levels",
+      "finding": "Atenolol decreased cAMP.",
+      "outcome_label": "supportive",
+      "supporting_text": "Atenolol decreased cAMP in HemSCs."
+    },
+    {
+      "record_id": "pred-3",
+      "pmid": "222",
+      "pmcid": "PMC222",
+      "passage_id": "PMC222:p1",
+      "intervention": "propranolol",
+      "biological_model": "infants",
+      "experiment": "adverse event monitoring",
+      "endpoint": "adverse events",
+      "finding": "No serious adverse events occurred.",
+      "outcome_label": "supportive",
+      "supporting_text": "No serious adverse events occurred."
+    }
+  ]
+}

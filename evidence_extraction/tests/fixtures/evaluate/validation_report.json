@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "records": 3,
+    "source_grounding_passed": 2,
+    "source_grounding_failed": 1
+  },
+  "records": [
+    {"record_id": "pred-1", "source_grounding_passed": true},
+    {"record_id": "pred-2", "source_grounding_passed": false},
+    {"record_id": "pred-3", "source_grounding_passed": true}
+  ]
+}
