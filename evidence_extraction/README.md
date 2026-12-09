@@ -3,13 +3,14 @@
 Labyrinth's evidence maps are written by hand today. This folder turns published literature into traceable evidence for them.
 
 ```
-retrieve.py → [extract.py: to do] → [validate.py: to do] → bridge.py → candidate evidence for review
-PubMed / PMC     LLM records          quote + schema checks     node mapping
+retrieve.py → passage_retrieve.py → extract.py → validate.py → bridge.py → candidate evidence for review
+PubMed / PMC     local passage ranker  LLM records  quote checks  node mapping
 ```
 
 | Step | Status |
 |---|---|
 | `retrieve.py`: PubMed search, PMC full text, section-labeled passages | done |
+| `passage_retrieve.py`: lexical query ranking over saved local passages | MVP |
 | `extract.py`: one-passage-at-a-time grounded LLM candidate records | MVP |
 | `validate.py`: schema checks, quotes must appear in the cited passage | source-grounding done |
 | `evaluate.py`: basic vs grounded against hand annotations | to do |
@@ -40,6 +41,75 @@ Behavior worth knowing:
 - Responses are cached in `evidence_extraction/.ncbi_cache/` (git-ignored), so reruns don't hit NCBI.
 - Transient errors (429, 5xx, timeouts) are retried with backoff. Client errors are raised.
 - If PMC returns no article body (the paper isn't in the open-access subset), the paper keeps its abstract passages and the manifest says "abstract only" and why. It never fills in text that wasn't returned.
+
+## Local Passage Retrieval
+
+`passage_retrieve.py` ranks passages from an already retrieved local corpus. This is **not** a PubMed search and does not claim to retrieve every relevant paper or passage. It only searches saved `papers/PMID*.json` files.
+
+```bash
+python3 evidence_extraction/passage_retrieve.py \
+  --corpus evidence_extraction/corpus/propranolol-ih \
+  --query "propranolol cAMP HemSC beta adrenergic signaling" \
+  --top-k 10 \
+  --out /tmp/labyrinth-rag/selected_passages.json
+```
+
+Optional filters:
+
+```bash
+--pmid 26574555
+--section results
+```
+
+`--section` matches the saved passage `section` field exactly, such as `abstract`, `methods`, `results`, `discussion`, `introduction`, or `other`. By default, all saved passage kinds are searched, including abstracts, paragraphs, and figure captions.
+
+For experimental extraction, a Results-only retrieval run is often a useful review queue, but it is not the default because relevant source-grounded quotes may also appear in abstracts or figure captions:
+
+```bash
+python3 evidence_extraction/passage_retrieve.py \
+  --corpus evidence_extraction/corpus/propranolol-ih \
+  --query "propranolol cAMP HemSC beta adrenergic signaling" \
+  --section results \
+  --top-k 10 \
+  --out /tmp/labyrinth-rag/results_passages.json
+```
+
+Scoring is a transparent lexical baseline:
+
+```text
+unique non-stopword query terms matched in passage text / unique non-stopword query terms
+```
+
+Tokenization lowercases text and extracts alphanumeric tokens with a small built-in English stopword list. The default `--normalization exact` mode compares tokens exactly and preserves the original baseline ranking. It does not stem words, add synonyms, match phrases, use embeddings, or infer semantic similarity. Scores are lexical relevance scores only; they are not probabilities, scientific confidence, or evidence strength. Passages with zero matched query terms are omitted. Empty or stopword-only queries are rejected.
+
+An optional conservative biomedical normalization mode handles only explicitly configured token variants, currently including the demonstrated `HemSCs`/`hemsc` variation. It does **not** generally strip trailing `s` from biomedical terms.
+
+```bash
+python3 evidence_extraction/passage_retrieve.py \
+  --corpus evidence_extraction/corpus/propranolol-ih \
+  --query "propranolol cAMP HemSC" \
+  --normalization biomedical \
+  --top-k 10 \
+  --out /tmp/labyrinth-rag/selected_passages_biomedical.json
+```
+
+Output preserves source provenance and text unchanged: `pmid`, `pmcid`, `title`, `publication_date`, `passage_id`, `section`, `section_title`, `kind`, and `text`, plus `rank`, `score`, and `matched_terms`.
+
+### Handoff to Extraction
+
+`extract.py` already supports repeated or comma-separated `--passage-id` values through its existing filter parser. To extract from selected passages, pass the retrieved IDs explicitly:
+
+```bash
+python3 evidence_extraction/extract.py \
+  --corpus <retrieved corpus directory> \
+  --out /tmp/labyrinth-rag/candidate_records.json \
+  --report /tmp/labyrinth-rag/extraction_report.json \
+  --model qwen/qwen3.8-27b \
+  --passage-id PMC4704871:p22,PMC4704871:p24 \
+  --max-passages 2
+```
+
+Extraction order follows the corpus file and passage order used by `extract.py`, not necessarily the retrieval rank. Set `--max-passages` to at least the number of selected passage IDs, or omit it, so the selected set is not unintentionally truncated. If passage retrieval returns `results: []`, stop rather than running unfiltered extraction.
 
 ## Bridge
 
