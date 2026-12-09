@@ -98,6 +98,10 @@ class ExtractTests(unittest.TestCase):
 
         self.assertEqual(report["counts"]["candidates"], 1)
         self.assertEqual(report["counts"]["source_grounding_passed"], 1)
+        self.assertEqual(candidates["prompt_version"], "passage_grounded_extraction_v2_contiguous_quote")
+        self.assertEqual(report["prompt_version"], "passage_grounded_extraction_v2_contiguous_quote")
+        self.assertIn("prompt_sha256", report)
+        self.assertEqual(report["configuration"]["llm_request"]["temperature"], 0)
         self.assertEqual(record["supporting_text"], "Propranolol decreased cAMP in HemSCs.")
         self.assertEqual(record["intervention"], "propranolol")
 

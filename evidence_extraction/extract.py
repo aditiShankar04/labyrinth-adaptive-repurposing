@@ -7,6 +7,7 @@ anything to the planner.
 """
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -27,6 +28,10 @@ except ModuleNotFoundError:  # Allows direct execution: python3 evidence_extract
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 TOOL_NAME = "labyrinth-evidence-extraction"
+PROMPT_VERSION = "passage_grounded_extraction_v2_contiguous_quote"
+LLM_TEMPERATURE = 0
+LLM_MAX_TOKENS = 900
+LLM_RESPONSE_FORMAT = {"type": "json_object"}
 
 OUTPUT_FIELDS = {
     "experiment",
@@ -50,7 +55,9 @@ Do not infer drug viability from a molecular, cellular, animal, or clinical find
 Do not invent cost, time, QC, planner actions, confidence, chronology, sample size, dose, model, endpoint, or conditions.
 Preserve dose, biological model, endpoint, and conditions only when explicitly stated.
 Extract the intervention actually tested in the passage only when explicitly stated; do not default it to a scenario drug.
-supporting_text must be a verbatim substring copied from the supplied passage.
+supporting_text must be one contiguous, verbatim substring copied from the supplied passage.
+Do not join separated sentences, skip intervening source text, insert ellipses, or rewrite punctuation.
+Choose a contiguous span long enough to support the extracted finding. If support requires intervening source text, include the intervening text rather than stitching separated spans together.
 All records are pending human review.
 
 Return JSON only, exactly in this shape:
@@ -59,7 +66,7 @@ Return JSON only, exactly in this shape:
     {
       "experiment": "reported assay or intervention",
       "outcome_label": "supportive | contradictory | mixed_inconclusive | not_determinable",
-      "supporting_text": "verbatim quote from the passage",
+      "supporting_text": "one contiguous verbatim quote from the passage",
       "endpoint": "optional explicitly stated endpoint",
       "biological_model": "optional explicitly stated model",
       "intervention": "optional explicitly stated intervention actually tested",
@@ -76,6 +83,10 @@ class ExtractionError(Exception):
         super().__init__(message)
         self.code = code
         self.message = message
+
+
+def prompt_sha256():
+    return hashlib.sha256(SYSTEM_PROMPT.encode("utf-8")).hexdigest()
 
 
 class GroqClient:
@@ -106,9 +117,9 @@ class GroqClient:
                     ),
                 },
             ],
-            "temperature": 0,
-            "max_tokens": 900,
-            "response_format": {"type": "json_object"},
+            "temperature": LLM_TEMPERATURE,
+            "max_tokens": LLM_MAX_TOKENS,
+            "response_format": LLM_RESPONSE_FORMAT,
         }
         request = urllib.request.Request(
             self.url,
@@ -290,17 +301,26 @@ def extract_records(corpus_dir, model, client, max_passages=None, pmid_filter=No
         "is_mock": False,
         "description": "LLM-generated candidate extraction records. Source-grounded validation and human review are still required.",
         "model": model,
+        "prompt_version": PROMPT_VERSION,
+        "prompt_sha256": prompt_sha256(),
         "records": records,
     }
     report = {
         "generated_at": generated_at,
         "extractor": "passage_grounded_llm_mvp",
         "model": model,
+        "prompt_version": PROMPT_VERSION,
+        "prompt_sha256": prompt_sha256(),
         "configuration": {
             "max_passages": max_passages,
             "pmid_filter": sorted(pmid_filter) if pmid_filter else None,
             "passage_id_filter": sorted(passage_id_filter) if passage_id_filter else None,
             "one_passage_per_request": True,
+            "llm_request": {
+                "temperature": LLM_TEMPERATURE,
+                "max_tokens": LLM_MAX_TOKENS,
+                "response_format": LLM_RESPONSE_FORMAT,
+            },
         },
         "note": (
             "Candidates are pending human review. source_grounding_passed is not scientific verification, "

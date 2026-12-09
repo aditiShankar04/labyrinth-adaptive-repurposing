@@ -76,6 +76,15 @@ class ValidationTests(unittest.TestCase):
                 "text": "Different paper passage.",
             },
         ]))
+        write_json(self.corpus_dir / "papers" / "PMID333.json", make_paper("333", [
+            {
+                "passage_id": "PMC333:p1",
+                "section": "results",
+                "section_title": "Figure 1",
+                "kind": "figure_caption",
+                "text": "Summary sentence. (A): Panel A reports cAMP levels. Intervening statistics are shown. (B): Panel B reports ERK activation at 30 minutes.",
+            },
+        ]))
 
     def tearDown(self):
         self.temp_dir.cleanup()
@@ -117,6 +126,27 @@ class ValidationTests(unittest.TestCase):
         codes = [item["code"] for item in report["records"][0]["errors"]]
 
         self.assertIn("QUOTE_NOT_FOUND", codes)
+
+    def test_stitched_figure_caption_quote_fails(self):
+        stitched_quote = "Summary sentence. (B): Panel B reports ERK activation at 30 minutes."
+        report = self.run_validation([make_record(
+            pmid="333",
+            passage_id="PMC333:p1",
+            supporting_text=stitched_quote,
+        )])
+        codes = [item["code"] for item in report["records"][0]["errors"]]
+
+        self.assertIn("QUOTE_NOT_FOUND", codes)
+
+    def test_contiguous_figure_caption_quote_passes(self):
+        contiguous_quote = "Summary sentence. (A): Panel A reports cAMP levels. Intervening statistics are shown. (B): Panel B reports ERK activation at 30 minutes."
+        report = self.run_validation([make_record(
+            pmid="333",
+            passage_id="PMC333:p1",
+            supporting_text=contiguous_quote,
+        )])
+
+        self.assertTrue(report["records"][0]["source_grounding_passed"])
 
     def test_whitespace_normalized_quote_match(self):
         report = self.run_validation([make_record(

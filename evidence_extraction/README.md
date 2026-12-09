@@ -3,8 +3,8 @@
 Labyrinth's evidence maps are written by hand today. This folder turns published literature into traceable evidence for them.
 
 ```
-retrieve.py → passage_retrieve.py → extract.py → validate.py → judge.py → bridge.py → candidate evidence for review
-PubMed / PMC     local passage ranker  LLM records  quote checks  field review  node mapping
+retrieve.py → passage_retrieve.py → extract.py → validate.py → judge.py → report.py → bridge.py → candidate evidence for review
+PubMed / PMC     local passage ranker  LLM records  quote checks  field review  draft report  node mapping
 ```
 
 | Step | Status |
@@ -14,6 +14,7 @@ PubMed / PMC     local passage ranker  LLM records  quote checks  field review  
 | `extract.py`: one-passage-at-a-time grounded LLM candidate records | MVP |
 | `validate.py`: schema checks, quotes must appear in the cited passage | source-grounding done |
 | `judge.py`: LLM review aid for field support against cited passages | MVP |
+| `report.py`: Markdown evidence report for scientist review | MVP |
 | `evaluate.py`: basic vs grounded against hand annotations | to do |
 | `bridge.py`: records → scenario nodes, for review | done |
 
@@ -171,6 +172,16 @@ The extractor uses `GROQ_API_KEY` from the environment and does not print it. `-
 
 The LLM is instructed to return zero records when a passage does not explicitly describe a relevant experimental finding. The extractor assigns `record_id`, `pmid`, `pmcid`, `passage_id`, and `review_status: unreviewed` programmatically, so it does not trust model-generated provenance or approval status. The optional `intervention` field should name the intervention actually tested in the passage, such as isoprenaline or propranolol, only when explicitly reported; it must not default to the scenario drug.
 
+`supporting_text` must be one contiguous, verbatim substring of the supplied passage. The extractor must not join separated sentences, skip intervening source text, insert ellipses, or rewrite punctuation. If a finding requires separated source material, either choose one contiguous span long enough to support the record, including intervening source text, or create separate records; the schema does not support multi-span quotes.
+
+Future extraction outputs include reproducibility metadata: `model`, `prompt_version`, `prompt_sha256`, and request configuration (`temperature`, `max_tokens`, and `response_format`). The current extraction prompt version is `passage_grounded_extraction_v2_contiguous_quote`.
+
+### Development Checkpoint
+
+One development smoke test after adding the contiguous-quote instruction produced 2 candidate records, 1 source-grounding pass, 1 `QUOTE_NOT_FOUND` failure, and 0 API errors. The failed ERK record still stitched noncontiguous source spans rather than returning one contiguous quote. This is a development observation only; it is not an evaluation accuracy estimate, not evidence of model improvement or regression rates, and not scientific evidence.
+
+The original candidate records and extraction report from that smoke test should be preserved unchanged. Do not repair, overwrite, or relabel them; use the failure to guide future development and review.
+
 ## Input: extracted records
 
 A JSON list of records, or an object with a `records` list. One record per reported experiment, following the extraction schema in the project plan.
@@ -259,6 +270,28 @@ Each record receives one status:
 - `error`
 
 API failures, malformed model JSON, and truncated outputs are explicit `error` records. They are never converted into passing judgments or fallback scientific assessments. The report is separate and never overwrites candidate records, repairs fields, excludes downstream records, calls `bridge.py`, or updates planner state.
+
+## Draft Evidence Report
+
+`report.py` combines candidate extraction records, a validation report, and an optional judge report into a Markdown report for scientist review.
+
+```bash
+python3 evidence_extraction/report.py \
+  --records /tmp/labyrinth-eval/candidate_records.json \
+  --validation-report /tmp/labyrinth-eval/validation_report.json \
+  --judge-report /tmp/labyrinth-eval/judge_report.json \
+  --out /tmp/labyrinth-eval/evidence_report.md
+```
+
+The report preserves all candidate records, including failed or unreviewed records. Missing validation or judge entries are shown as `not evaluated`, never as passed. It displays each record's PMID, PMCID, passage ID, intervention, biological model, experiment, endpoint, conditions when present, extracted finding, extracted outcome label, exact supporting quote, source-grounding status, validation errors, judge status, and field-level concerns.
+
+The report starts with this disclaimer:
+
+```text
+Draft evidence report for scientist review. Quote grounding and automated review do not establish scientific correctness, study quality, or support for clinical use.
+```
+
+`report.py` does not generate a runnable Labyrinth scenario, assign confidence, infer costs, recommend planner actions, exclude records, approve records, call `bridge.py`, or modify scientific state.
 
 ## Small Extraction Evaluation Pilot
 
