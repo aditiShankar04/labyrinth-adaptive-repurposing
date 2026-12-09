@@ -116,7 +116,6 @@ class LabyrinthEnv:
         return {
             "drug": scenario["drug"],
             "disease": scenario["disease"],
-            "goal": scenario.get("goal"),
             "nodes": [
                 {
                     "id": node["id"],

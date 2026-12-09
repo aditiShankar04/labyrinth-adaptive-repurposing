@@ -99,6 +99,7 @@ comparison fair.
 | `no_labyrinth_budget` | **No Labyrinth:** runs the 6 cheapest experiments up front (about what the rules use), then the same vote |
 | `llm_agent` | An LLM with tools `get_state`, `run_experiment` and `declare_decision`. One tool call per turn. It sees no scores. |
 | `llm_agent_with_scores` | The same, but each candidate also shows the planner's rank and score |
+| `llm_agent_alone` | **No Labyrinth:** the same LLM with `get_state`, `run_experiment` (any experiment, repeats allowed) and `declare_decision`. It sees nodes, starting confidences, dependencies, costs and raw results, but no gating, updates or auto-stop; it must declare to end (otherwise a forced vote) |
 
 The agent (`agent.py`) works with any OpenAI-compatible endpoint. It
 defaults to Groq, the provider Labyrinth already uses. Invalid tool calls go
@@ -131,14 +132,18 @@ These are computed per player, per noise level and per split:
 
 ## 4. Results (test split, 114 cases)
 
-| Player | Accuracy | Missed GO | Mean cost | Mean experiments |
-|---|---|---|---|---|
-| llm_agent (qwen3.5:4b, thinking off) | 90% | 14% | **16.8** | **5.2** |
-| labyrinth_rules | 90% | 14% | 19.2 | 5.8 |
-| cheapest_first | 90% | 14% | 19.1 | 6.4 |
-| random | 89% | 14% | 19.2 | 6.1 |
-| no_labyrinth_all | 88% | 21% | 30.7 | 9.0 |
-| no_labyrinth_budget | 68% | 65% | 17.2 | 6.0 |
+| Player | Accuracy | Missed GO | Mean cost | Mean time | Mean experiments |
+|---|---|---|---|---|---|
+| llm_agent (qwen3.5:4b, thinking off) | 90% | 14% | **16.8** | **14.9** | **5.2** |
+| labyrinth_rules | 90% | 14% | 19.2 | 16.9 | 5.8 |
+| cheapest_first | 90% | 14% | 19.1 | 16.1 | 6.4 |
+| random | 89% | 14% | 19.2 | 16.6 | 6.1 |
+| no_labyrinth_all | 88% | 21% | 30.7 | 27.3 | 9.0 |
+| llm_agent_alone | 75% | 40% | 19.3 | 16.4 | 6.5 |
+| no_labyrinth_budget | 68% | 65% | 17.2 | 14.8 | 6.0 |
+
+Cost and time are the relative units in each scenario's experiment list;
+time is summed as if experiments ran one after another.
 
 **What Labyrinth's structure is worth.** Every player above the line runs
 inside Labyrinth (gating, belief updates, automatic stop). Without it, you
@@ -148,6 +153,13 @@ spend the same budget blindly and miss two thirds of real GOs, because the
 cheap experiments are not the ones that settle the decisive gates. Within
 Labyrinth, *which* eligible experiment you pick matters much less; the LLM
 agent picks most cheaply.
+
+**The agent needs Labyrinth.** The same LLM without Labyrinth
+(`llm_agent_alone`) spends about what Labyrinth does but is right only 75% of
+the time: it stops too early (40% of real GOs missed) and in 13 of 114 cases
+never declared, falling back to the vote. Inside Labyrinth it reaches 90%.
+Caveat: the LLM may know the two historical stories from pretraining; the
+semisynthetic truths are randomized, so that knowledge cannot help there.
 
 ### Earlier baseline-only breakdown
 
@@ -248,12 +260,13 @@ Then ask the client to `list_cases`, `start_case`, run experiments, and
 | `cases.py` | Builds historical and semisynthetic cases (`benchmark/cases.json`) |
 | `env.py` | Episode environment around Labyrinth's planner |
 | `policies.py` | Fixed rules, random, cheapest-first, and the two no-Labyrinth players |
+| `solo.py` | The agent-alone player: the LLM agent with no Labyrinth gating, updates or auto-stop |
 | `tools.py` | Tool schemas and dispatch, shared by the agent and MCP |
 | `agent.py` | LLM tool-calling agent and a minimal OpenAI-compatible client |
 | `mcp_server.py` | MCP server exposing the same tools |
 | `splits.py` | Dev / in-distribution / out-of-distribution split |
 | `run_benchmark.py` | Runs players, writes `results/` (runs, metrics, summary, chart) |
-| `tests/` | 24 unit tests, including a scripted fake LLM |
+| `tests/` | 30 unit tests, including a scripted fake LLM |
 
 ## What is new vs. existing Labyrinth
 

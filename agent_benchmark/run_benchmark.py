@@ -39,7 +39,7 @@ from agent_benchmark.policies import (  # noqa: E402
 from agent_benchmark.splits import SPLITS, select_split, split_of  # noqa: E402
 
 BASELINES = ["rules", "random", "cheapest", "no_labyrinth_all", "no_labyrinth_budget"]
-LLM_POLICIES = ["llm", "llm_scores"]
+LLM_POLICIES = ["llm", "llm_scores", "llm_alone"]
 
 
 def make_policies(names, client_factory=None):
@@ -56,6 +56,11 @@ def make_policies(names, client_factory=None):
             policies.append(RunEverything())
         elif name == "no_labyrinth_budget":
             policies.append(FixedBudget())
+        elif name == "llm_alone":
+            from agent_benchmark.agent import ChatClient
+            from agent_benchmark.solo import SoloAgent
+
+            policies.append(SoloAgent(client_factory() if client_factory else ChatClient()))
         elif name in LLM_POLICIES:
             from agent_benchmark.agent import ChatClient, LLMAgent
 
@@ -264,7 +269,7 @@ def write_plot(rows, out_dir):
 def main():
     parser = argparse.ArgumentParser(description="Score experiment-selection policies on the benchmark.")
     parser.add_argument("--policies", nargs="+", default=BASELINES,
-                        help="rules random cheapest no_labyrinth_all no_labyrinth_budget llm llm_scores, or 'all'")
+                        help="rules random cheapest no_labyrinth_all no_labyrinth_budget llm llm_scores llm_alone, or 'all'")
     parser.add_argument("--cases", default=str(BENCHMARK_FILE))
     parser.add_argument("--scenarios", nargs="+")
     parser.add_argument("--noise", nargs="+", help="e.g. 0 1 historical")

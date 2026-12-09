@@ -141,23 +141,41 @@ class LLMAgent:
         self.max_turns = max_turns
         self.name = name or ("llm_agent_with_scores" if include_planner_scores else "llm_agent")
 
+    # Hooks, overridden by the no-Labyrinth agent in `solo.py`.
+    system_prompt = SYSTEM_PROMPT
+    tool_schemas = TOOL_SCHEMAS
+
+    def initial_state(self, env):
+        return compact_state(env, self.include_planner_scores)
+
+    def call(self, env, name, arguments):
+        return call_tool(env, name, arguments, self.include_planner_scores)
+
+    def episode_done(self, env):
+        return env.is_done()
+
+    def finish(self, env, trace):
+        summary = env.summary()
+        summary["agent_trace"] = trace
+        return summary
+
     def run(self, env):
         max_turns = self.max_turns or env.max_steps * 2 + 5
         messages = [
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "system", "content": self.system_prompt},
             {
                 "role": "user",
                 "content": "Here is the starting state. Choose your first action.\n"
-                + to_json(compact_state(env, self.include_planner_scores)),
+                + to_json(self.initial_state(env)),
             },
         ]
         trace = {"turns": 0, "invalid_actions": 0, "no_tool_turns": 0,
                  "prompt_tokens": 0, "completion_tokens": 0, "error": None}
 
         try:
-            while not env.is_done() and trace["turns"] < max_turns:
+            while not self.episode_done(env) and trace["turns"] < max_turns:
                 trace["turns"] += 1
-                message, usage = self.client.complete(messages, TOOL_SCHEMAS)
+                message, usage = self.client.complete(messages, self.tool_schemas)
                 trace["prompt_tokens"] += usage.get("prompt_tokens", 0)
                 trace["completion_tokens"] += usage.get("completion_tokens", 0)
                 tool_calls = message.get("tool_calls") or []
@@ -186,7 +204,7 @@ class LLMAgent:
                 except json.JSONDecodeError:
                     arguments = {}
 
-                result = call_tool(env, name, arguments, self.include_planner_scores)
+                result = self.call(env, name, arguments)
 
                 if "error" in result:
                     trace["invalid_actions"] += 1
@@ -203,6 +221,4 @@ class LLMAgent:
         except RuntimeError as error:
             trace["error"] = str(error)
 
-        summary = env.summary()
-        summary["agent_trace"] = trace
-        return summary
+        return self.finish(env, trace)

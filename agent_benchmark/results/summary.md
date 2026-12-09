@@ -40,6 +40,16 @@ from `all` and the noise rows); `in_dist` = other propranolol cases;
 | llm_agent | split=out_dist | 81 | 90% | 18% | 2% | 17.1 | 5.4 | 10% |
 | llm_agent | split=out_dist noise=0 | 40 | 100% | 0% | 0% | 17.7 | 5.5 | 8% |
 | llm_agent | split=out_dist noise=1 | 40 | 80% | 35% | 5% | 16.8 | 5.4 | 12% |
+| llm_agent_alone | all | 114 | 75% | 40% | 11% | 19.3 | 6.5 | 89% |
+| llm_agent_alone | historical | 2 | 100% | 0% | 0% | 18.5 | 5.0 | 100% |
+| llm_agent_alone | noise=0 | 56 | 84% | 29% | 4% | 21.5 | 7.2 | 79% |
+| llm_agent_alone | noise=1 | 56 | 64% | 54% | 18% | 17.1 | 5.8 | 98% |
+| llm_agent_alone | split=in_dist | 33 | 79% | 18% | 25% | 30.5 | 9.5 | 94% |
+| llm_agent_alone | split=in_dist noise=0 | 16 | 94% | 0% | 12% | 32.1 | 10.4 | 88% |
+| llm_agent_alone | split=in_dist noise=1 | 16 | 62% | 38% | 38% | 29.0 | 8.7 | 100% |
+| llm_agent_alone | split=out_dist | 81 | 73% | 50% | 5% | 14.7 | 5.2 | 86% |
+| llm_agent_alone | split=out_dist noise=0 | 40 | 80% | 40% | 0% | 17.2 | 5.9 | 75% |
+| llm_agent_alone | split=out_dist noise=1 | 40 | 65% | 60% | 10% | 12.4 | 4.6 | 98% |
 | no_labyrinth_all | all | 114 | 88% | 21% | 4% | 30.7 | 9.0 | 0% |
 | no_labyrinth_all | historical | 2 | 100% | 0% | 0% | 27.5 | 7.0 | 0% |
 | no_labyrinth_all | noise=0 | 56 | 100% | 0% | 0% | 30.7 | 9.0 | 0% |
@@ -87,3 +97,5 @@ from `all` and the noise rows); `in_dist` = other propranolol cases;
 | no_labyrinth_budget | sildenafil-historical | NO-GO | NO-GO | exp_dutch_perinatal (negative) -> exp_dutch_safety (negative) -> exp_followup (negative) -> exp_uk_perinatal (negative) -> exp_uk_prolongation (negative) | 25 |
 | llm_agent | propranolol-historical | GO | GO | exp_beta_signaling (positive) -> exp_safety (positive) -> exp_diff (positive) -> exp_xenograft (positive) | 15 |
 | llm_agent | sildenafil-historical | NO-GO | NO-GO | exp_dutch_safety (negative) | 5 |
+| llm_agent_alone | propranolol-historical | GO | GO | exp_clinical_confirm (positive) -> exp_beta_signaling (positive) -> exp_apoptosis (negative) -> exp_vegf (inconclusive) -> exp_enantiomer (positive) -> exp_sox18 (positive) -> exp_xenograft (positive) -> exp_safety (positive) | 27 |
+| llm_agent_alone | sildenafil-historical | NO-GO | NO-GO | exp_uk_prolongation (negative) -> exp_uk_perinatal (negative) | 10 |

@@ -10,6 +10,7 @@ from agent_benchmark.policies import (
     CheapestFirst, FixedBudget, RandomPolicy, RulePlanner, RunEverything,
 )
 from agent_benchmark.run_benchmark import compute_metrics
+from agent_benchmark.solo import SoloAgent, solo_state
 from agent_benchmark.splits import select_split, split_of
 from agent_benchmark.tools import call_tool
 
@@ -226,6 +227,32 @@ class AgentTests(unittest.TestCase):
         scored = call_tool(env, "get_state", {}, include_planner_scores=True)
         self.assertNotIn("planner_score", plain["candidate_experiments"][0])
         self.assertIn("planner_score", scored["candidate_experiments"][0])
+
+
+class AgentAloneTests(unittest.TestCase):
+    def test_agent_alone_skips_gating_and_can_repeat(self):
+        case = historical("propranolol-historical")
+        env = LabyrinthEnv(case)
+        client = FakeClient([("run", "exp_xenograft"), ("run", "exp_xenograft"), ("declare", "GO")])
+        summary = SoloAgent(client).run(env)
+        self.assertEqual([s["experiment_id"] for s in summary["history"]], ["exp_xenograft"] * 2)
+        self.assertEqual(summary["ended_by"], "agent_declared")
+        self.assertTrue(summary["correct"])
+        self.assertEqual(summary["agent_trace"]["invalid_actions"], 0)
+        # Labyrinth's map is never updated.
+        self.assertTrue(all(n["status"] == m["status"] for n, m in
+                            zip(env.planner_state()["scenario"]["nodes"], case["scenario"]["nodes"])))
+
+    def test_agent_alone_state_hides_truth_and_labyrinth_actions(self):
+        text = json.dumps(solo_state(LabyrinthEnv(small_benchmark()[0])))
+        for hidden in ("hidden_truth", "observations", "true_decision", "if_negative", "planner"):
+            self.assertNotIn(hidden, text)
+
+    def test_agent_alone_that_never_declares_falls_back_to_vote(self):
+        case = small_benchmark()[0]
+        summary = SoloAgent(FakeClient(["no_tool"] * 5), max_turns=3).run(LabyrinthEnv(case))
+        self.assertEqual(summary["ended_by"], "forced_vote")
+        self.assertIn(summary["decision"], ("GO", "NO-GO"))
 
 
 class McpSessionTests(unittest.TestCase):
