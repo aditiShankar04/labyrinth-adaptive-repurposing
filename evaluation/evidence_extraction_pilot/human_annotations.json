@@ -1,0 +1,250 @@
+{
+  "description": "Blank human annotation file for the held-out passage-level extraction pilot. Fill this manually before inspecting model outputs. Do not use LLM-generated answers as reference labels.",
+  "corpus_freeze_date": "2026-12-08",
+  "corpus_freeze_date_note": "Inclusive corpus-freeze date for this extraction pilot only; not a historical drug-development cutoff.",
+  "instructions": [
+    "Use one passage_annotation per source passage.",
+    "Set relevant_experimental_finding_present to yes only when the passage explicitly reports an experimental finding.",
+    "Use no for irrelevant/background/method-only passages or passages without a reported finding.",
+    "Use not reported for fields that are absent from the passage; do not convert missing information into a negative finding.",
+    "Allow multiple entries in findings when one passage explicitly reports multiple findings.",
+    "Copy supporting_text exactly from the source passage for each finding.",
+    "Do not use LLM-generated answers as reference labels."
+  ],
+  "allowed_outcome_labels": [
+    "supportive",
+    "contradictory",
+    "mixed_inconclusive",
+    "not_determinable"
+  ],
+  "passage_annotations": [
+    {
+      "pmid": "36478294",
+      "pmcid": "PMC9899165",
+      "passage_id": "PMC9899165:p2",
+      "relevant_experimental_finding_present": "",
+      "findings": [
+        {
+          "intervention": "",
+          "biological_model": "",
+          "experiment": "",
+          "endpoint": "",
+          "finding": "",
+          "outcome_label": "",
+          "supporting_text": "",
+          "reviewer_notes": ""
+        }
+      ],
+      "reviewer_notes": ""
+    },
+    {
+      "pmid": "36478294",
+      "pmcid": "PMC9899165",
+      "passage_id": "PMC9899165:p22",
+      "relevant_experimental_finding_present": "",
+      "findings": [
+        {
+          "intervention": "",
+          "biological_model": "",
+          "experiment": "",
+          "endpoint": "",
+          "finding": "",
+          "outcome_label": "",
+          "supporting_text": "",
+          "reviewer_notes": ""
+        }
+      ],
+      "reviewer_notes": ""
+    },
+    {
+      "pmid": "36478294",
+      "pmcid": "PMC9899165",
+      "passage_id": "PMC9899165:p23",
+      "relevant_experimental_finding_present": "",
+      "findings": [
+        {
+          "intervention": "",
+          "biological_model": "",
+          "experiment": "",
+          "endpoint": "",
+          "finding": "",
+          "outcome_label": "",
+          "supporting_text": "",
+          "reviewer_notes": ""
+        }
+      ],
+      "reviewer_notes": ""
+    },
+    {
+      "pmid": "36478294",
+      "pmcid": "PMC9899165",
+      "passage_id": "PMC9899165:p24",
+      "relevant_experimental_finding_present": "",
+      "findings": [
+        {
+          "intervention": "",
+          "biological_model": "",
+          "experiment": "",
+          "endpoint": "",
+          "finding": "",
+          "outcome_label": "",
+          "supporting_text": "",
+          "reviewer_notes": ""
+        }
+      ],
+      "reviewer_notes": ""
+    },
+    {
+      "pmid": "37335657",
+      "pmcid": "PMC10256395",
+      "passage_id": "PMC10256395:p3",
+      "relevant_experimental_finding_present": "",
+      "findings": [
+        {
+          "intervention": "",
+          "biological_model": "",
+          "experiment": "",
+          "endpoint": "",
+          "finding": "",
+          "outcome_label": "",
+          "supporting_text": "",
+          "reviewer_notes": ""
+        }
+      ],
+      "reviewer_notes": ""
+    },
+    {
+      "pmid": "37335657",
+      "pmcid": "PMC10256395",
+      "passage_id": "PMC10256395:p10",
+      "relevant_experimental_finding_present": "",
+      "findings": [
+        {
+          "intervention": "",
+          "biological_model": "",
+          "experiment": "",
+          "endpoint": "",
+          "finding": "",
+          "outcome_label": "",
+          "supporting_text": "",
+          "reviewer_notes": ""
+        }
+      ],
+      "reviewer_notes": ""
+    },
+    {
+      "pmid": "37335657",
+      "pmcid": "PMC10256395",
+      "passage_id": "PMC10256395:p11",
+      "relevant_experimental_finding_present": "",
+      "findings": [
+        {
+          "intervention": "",
+          "biological_model": "",
+          "experiment": "",
+          "endpoint": "",
+          "finding": "",
+          "outcome_label": "",
+          "supporting_text": "",
+          "reviewer_notes": ""
+        }
+      ],
+      "reviewer_notes": ""
+    },
+    {
+      "pmid": "37335657",
+      "pmcid": "PMC10256395",
+      "passage_id": "PMC10256395:p14",
+      "relevant_experimental_finding_present": "",
+      "findings": [
+        {
+          "intervention": "",
+          "biological_model": "",
+          "experiment": "",
+          "endpoint": "",
+          "finding": "",
+          "outcome_label": "",
+          "supporting_text": "",
+          "reviewer_notes": ""
+        }
+      ],
+      "reviewer_notes": ""
+    },
+    {
+      "pmid": "42449025",
+      "pmcid": "PMC13433490",
+      "passage_id": "PMC13433490:p1",
+      "relevant_experimental_finding_present": "",
+      "findings": [
+        {
+          "intervention": "",
+          "biological_model": "",
+          "experiment": "",
+          "endpoint": "",
+          "finding": "",
+          "outcome_label": "",
+          "supporting_text": "",
+          "reviewer_notes": ""
+        }
+      ],
+      "reviewer_notes": ""
+    },
+    {
+      "pmid": "42449025",
+      "pmcid": "PMC13433490",
+      "passage_id": "PMC13433490:p15",
+      "relevant_experimental_finding_present": "",
+      "findings": [
+        {
+          "intervention": "",
+          "biological_model": "",
+          "experiment": "",
+          "endpoint": "",
+          "finding": "",
+          "outcome_label": "",
+          "supporting_text": "",
+          "reviewer_notes": ""
+        }
+      ],
+      "reviewer_notes": ""
+    },
+    {
+      "pmid": "42449025",
+      "pmcid": "PMC13433490",
+      "passage_id": "PMC13433490:p17",
+      "relevant_experimental_finding_present": "",
+      "findings": [
+        {
+          "intervention": "",
+          "biological_model": "",
+          "experiment": "",
+          "endpoint": "",
+          "finding": "",
+          "outcome_label": "",
+          "supporting_text": "",
+          "reviewer_notes": ""
+        }
+      ],
+      "reviewer_notes": ""
+    },
+    {
+      "pmid": "42449025",
+      "pmcid": "PMC13433490",
+      "passage_id": "PMC13433490:p19",
+      "relevant_experimental_finding_present": "",
+      "findings": [
+        {
+          "intervention": "",
+          "biological_model": "",
+          "experiment": "",
+          "endpoint": "",
+          "finding": "",
+          "outcome_label": "",
+          "supporting_text": "",
+          "reviewer_notes": ""
+        }
+      ],
+      "reviewer_notes": ""
+    }
+  ]
+}
