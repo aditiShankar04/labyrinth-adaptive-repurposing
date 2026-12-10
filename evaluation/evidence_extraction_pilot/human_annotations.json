@@ -23,18 +23,7 @@
       "pmcid": "PMC9899165",
       "passage_id": "PMC9899165:p2",
       "relevant_experimental_finding_present": "no",
-      "findings": [
-        {
-          "intervention": "propanolol and hydrophilic beta-blocker",
-          "biological_model": "school-aged children who had been treated for IH during infancy",
-          "experiment": "investigation and comparison of long-term neurocognitive outcomes",
-          "endpoint": "long-term neurocognitive outcomes (working memory, processing speed, and attention)",
-          "finding": "",
-          "outcome_label": "not_determinable",
-          "supporting_text": "Therefore, the aim of this study was to investigate and compare long-term neurocognitive outcomes (i.e., working memory, processing speed, and attention) in school-aged children who had been treated with either propranolol or atenolol for IH during infancy.",
-          "reviewer_notes": "Only background information; no experimental finding reported."
-        }
-      ],
+      "findings": [],
       "reviewer_notes": "Background and study objective passage only"
     },
     {
@@ -88,7 +77,7 @@
           "endpoint": "Cognitive Proficiency Index (CPI) and Full-Scale IQ (FSIQ), as well as other secondary neurocognitive outcomes",
           "finding": "Males treated with beta-blockers (n = 20) had a significantly lower mean CPI (M = 92.4, SD = 10.3) than treated females (M = 102.7, SD = 14.7; 10.3 IQ points lower, p = 0.001, r = 0.32), seemingly independent of beta-blocker type, as well as a smaller sex difference in FSIQ (p = 0.009, r = 0.25), with no sex differences in other secondary outcomes or baseline/treatment variables. Compared to 1:1 matched males from the Dutch general population (M = 104.8, SD = 13.6), treated males had a significantly lower mean CPI by 12.4 IQ points (p = 0.003, r = 0.46).",
           "outcome_label": "mixed_inconclusive",
-          "supporting_text": "Post hoc analyses showed that the CPI mean of males (M = 92.4, SD = 10.3) was 10.3 IQ points lower than the CPI mean of females (M = 102.7, SD = 14.7). Considering the small number of males (n = 20), we performed a Mann–Whitney U test to compare medians. The sex difference was significant (p = 0.001), with a medium effect size (r = 0.32). ... The CPI mean of males in the study sample was 12.4 IQ points lower than the CPI mean of matched males from the general population (M = 104.8, SD = 13.6), which was significant (Mann–Whitney U test, p = 0.003) with a medium effect size (r = 0.46).",
+          "supporting_text": "Post hoc analyses showed that the CPI mean of males (M = 92.4, SD = 10.3) was 10.3 IQ points lower than the CPI mean of females (M = 102.7, SD = 14.7). Considering the small number of males (n = 20), we performed a Mann–Whitney U test to compare medians. The sex difference was significant (p = 0.001), with a medium effect size (r = 0.32). A sex difference with a small effect size (r = 0.25) was also observed for FSIQ (p = 0.009) but not for any other secondary outcomes (Supplementary Table S1). Sex differences were not found for variables such as age, mother’s education level, IH location, treatment type, dose, or treatment duration. To compare the sample of males more precisely with males from the general population, we obtained original Dutch normative data 1:1 matched by sex, mother’s education, and age from the authors of the WISC-V-NL. The CPI mean of males in the study sample was 12.4 IQ points lower than the CPI mean of matched males from the general population (M = 104.8, SD = 13.6), which was significant (Mann–Whitney U test, p = 0.003) with a medium effect size (r = 0.46).",
           "reviewer_notes": "Verify exact passage_id against your dataset (e.g., p25 or p26). Marked as 'mixed_inconclusive' because this is an exploratory post hoc subgroup finding with a small male sample (n = 20) that diverges from the main cohort's null findings (where overall CPI matched norms and did not differ by drug type), though it could be labeled 'contradictory' if evaluated strictly against the null hypothesis of no long-term neurocognitive deficits after beta-blocker treatment."
         }
       ],
@@ -99,18 +88,7 @@
       "pmcid": "PMC10256395",
       "passage_id": "PMC10256395:p3",
       "relevant_experimental_finding_present": "no",
-      "findings": [
-        {
-          "intervention": "oral propranolol treatment",
-          "biological_model": "51 children with proliferative infantile hemangiomas",
-          "experiment": "retrospective analysis observing the effect of oral propranolol on physical and intellectual development during treatment",
-          "endpoint": "physical development and intellectual development (covering gross motor, fine motor, adaptability, language, and social behavior)",
-          "finding": "No experimental finding reported; passage only provides background on intelligence development and states the retrospective study objective.",
-          "outcome_label": "not_determinable",
-          "supporting_text": "This study retrospectively analyzed the development of 51 children with proliferative infantile hemangiomas while being treated with propranolol, and observed the effect of oral propranolol on physical development and intellectual development in children.",
-          "reviewer_notes": "Verify pmid and exact passage_id from your dataset. Non-result control passage describing background and study design/aim without reporting outcomes."
-        }
-      ],
+      "findings": [],
       "reviewer_notes": "Introduction/background passage only; no experimental results reported."
     },
     {
@@ -175,18 +153,7 @@
       "pmcid": "PMC13433490",
       "passage_id": "PMC13433490:p1",
       "relevant_experimental_finding_present": "no",
-      "findings": [
-        {
-          "intervention": "",
-          "biological_model": "paediatric patients with infantile hepatic haemangiomas (IHHs), specifically multifocal and diffuse subtypes",
-          "experiment": "",
-          "endpoint": "",
-          "finding": "No experimental finding reported; passage provides general clinical background on the classification, pathology, complications, and mortality risk of diffuse versus multifocal infantile hepatic haemangiomas.",
-          "outcome_label": "not_determinable",
-          "supporting_text": "Evidence suggests that diffuse IHHs display serious clinical presentations and can result in severe complications such as hypothyroidism, high-output congestive cardiac failure, hepatic failure, abdominal compartment syndrome and respiratory distress [4–6]. Clinically, patients with diffuse IHHs have a higher risk of mortality than those with multifocal IHHs.",
-          "reviewer_notes": "Introduction/background passage only; no intervention, experiment, or new study results are reported. Population discussed is specifically hepatic hemangioma (diffuse and multifocal IHH), not cutaneous IH."
-        }
-      ],
+      "findings": [],
       "reviewer_notes": "Background passage describing infantile hepatic haemangioma subtypes and clinical severity; no experimental findings present."
     },
     {
@@ -202,7 +169,7 @@
           "endpoint": "baseline demographics and disease characteristics (sex, age, gestational age, cutaneous IH, maximal tumor dimension, hypothyroidism, TSH, cardiomegaly, heart failure)",
           "finding": "No treatment efficacy outcome reported yet; 45 eligible patients were randomly assigned to propranolol monotherapy (n = 22) or propranolol plus prednisone (n = 23), with hypothyroidism (97.8%) and cardiomegaly (77.8%) as the most common baseline complications, and no statistically significant differences in baseline demographics or disease characteristics between the two groups (all P > 0.48).",
           "outcome_label": "not_determinable",
-          "supporting_text": "Amongst these patients, 45 were eligible and randomly assigned to receive propranolol monotherapy (n = 22) or propranolol plus prednisone (n = 23). Mean age at baseline was 36.1 days (range: 1.0–175.0 days). ... The most common complications were hypothyroidism (97.8%) and cardiomegaly (77.8%). The two groups were similar with respect to demographics and baseline disease characteristics (Table 1).",
+          "supporting_text": "Amongst these patients, 45 were eligible and randomly assigned to receive propranolol monotherapy (n = 22) or propranolol plus prednisone (n = 23). Mean age at baseline was 36.1 days (range: 1.0–175.0 days). Indications for treatment included symptoms (e.g., failure to thrive and abdominal distention) and/or complications (e.g., hypothyroidism and high-output congestive cardiac failure). The most common complications were hypothyroidism (97.8%) and cardiomegaly (77.8%). The two groups were similar with respect to demographics and baseline disease characteristics (Table 1).",
           "reviewer_notes": "Verify exact passage_id against your dataset. Marked 'relevant_experimental_finding_present': 'no' and 'outcome_label': 'not_determinable' because this passage reports only baseline cohort characteristics and randomization balance (Table 1) rather than post-treatment experimental efficacy or safety outcomes. Note also a minor discrepancy in the text vs. Table 1 for cardiomegaly (text states 77.8% overall, while Table 1 lists 13/22 [59.1%] and 13/23 [56.5%])."
         }
       ],
