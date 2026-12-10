@@ -16,14 +16,203 @@ from evidence_extraction.streamlit_demo import (
 )
 
 
-st.set_page_config(page_title="Draft Evidence Report Demo", layout="wide")
+st.set_page_config(page_title="Literature Evidence Workbench", layout="wide")
 
-st.title("Draft evidence report for scientist review")
-st.caption(
-    "This demo retrieves papers, ranks local passages, extracts passage-grounded candidate records, "
-    "validates quote grounding, and optionally runs an LLM field-support review. It does not approve evidence, "
-    "claim comprehensive PubMed coverage, generate planner-ready scenarios, or update scientific state."
+st.markdown(
+    """
+    <style>
+      :root {
+        --lab-page: #f5f2e9;
+        --lab-surface: #fbf9f3;
+        --lab-ink: #19162f;
+        --lab-muted: #5d5a78;
+        --lab-line: rgba(25, 22, 47, 0.16);
+        --lab-line-strong: rgba(25, 22, 47, 0.28);
+        --lab-accent: #3b4fc4;
+        --lab-accent-strong: #2b3a9e;
+        --lab-accent-soft: rgba(59, 79, 196, 0.10);
+        --lab-coral: #cf6a55;
+      }
+
+      .stApp {
+        background:
+          radial-gradient(circle at -15% -20%, rgba(139, 149, 224, 0.16), transparent 38rem),
+          radial-gradient(circle at 110% 10%, rgba(150, 190, 215, 0.17), transparent 36rem),
+          var(--lab-page);
+        color: var(--lab-ink);
+      }
+
+      .block-container {
+        max-width: 1120px;
+        padding-top: 2.4rem;
+        padding-bottom: 4rem;
+      }
+
+      .lab-hero {
+        margin: 0 0 1.4rem;
+        padding: 1.2rem 1.35rem 1.35rem;
+        border: 1px solid var(--lab-line);
+        border-top: 2px solid var(--lab-accent);
+        border-radius: 12px;
+        background: rgba(251, 249, 243, 0.86);
+        box-shadow: 0 10px 28px rgba(25, 22, 47, 0.08);
+      }
+
+      .lab-wordmark {
+        margin: 0;
+        font-family: "Basheq Vintage", Georgia, "Times New Roman", serif;
+        font-size: clamp(2.6rem, 7vw, 4.9rem);
+        font-weight: 400;
+        line-height: 1.02;
+        color: var(--lab-ink);
+        letter-spacing: 0;
+      }
+
+      .lab-heading {
+        margin: 0.15rem 0 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+        font-weight: 400;
+        line-height: 1.2;
+        color: var(--lab-ink);
+      }
+
+      .lab-subtitle {
+        margin: 0.55rem 0 0;
+        max-width: 760px;
+        color: var(--lab-muted);
+        font-size: 0.98rem;
+        line-height: 1.5;
+      }
+
+      h1, h2, h3 {
+        color: var(--lab-ink) !important;
+        font-family: Georgia, "Times New Roman", serif !important;
+        font-weight: 400 !important;
+        letter-spacing: -0.005em;
+      }
+
+      p, li, label, .stMarkdown, [data-testid="stCaptionContainer"] {
+        color: var(--lab-ink);
+      }
+
+      [data-testid="stCaptionContainer"], .st-emotion-cache-1v0mbdj, small {
+        color: var(--lab-muted) !important;
+      }
+
+      div[data-testid="stForm"],
+      div[data-testid="stExpander"],
+      div[data-testid="stMetric"],
+      div[data-testid="stJson"],
+      div[data-testid="stCodeBlock"],
+      .stDownloadButton,
+      .stAlert {
+        border-radius: 10px !important;
+      }
+
+      div[data-testid="stForm"], div[data-testid="stExpander"] {
+        border: 1px solid var(--lab-line) !important;
+        background: rgba(251, 249, 243, 0.76) !important;
+        box-shadow: 0 10px 28px rgba(25, 22, 47, 0.06);
+      }
+
+      div[data-testid="stMetric"] {
+        padding: 0.7rem 0.85rem;
+        border: 1px solid var(--lab-line);
+        background: rgba(25, 22, 47, 0.035);
+      }
+
+      input, textarea, select {
+        border-color: rgba(25, 22, 47, 0.28) !important;
+        border-radius: 10px !important;
+        background: rgba(251, 249, 243, 0.72) !important;
+        color: var(--lab-ink) !important;
+      }
+
+      input:focus, textarea:focus, select:focus {
+        border-color: var(--lab-accent) !important;
+        box-shadow: 0 0 0 2px rgba(59, 79, 196, 0.16) !important;
+      }
+
+      .stButton > button, .stDownloadButton > button, button[kind="primary"] {
+        border: 1px solid var(--lab-accent) !important;
+        border-radius: 999px !important;
+        background: var(--lab-accent) !important;
+        color: #fbf9f3 !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.01em;
+        box-shadow: none !important;
+      }
+
+      .stButton > button:hover, .stDownloadButton > button:hover {
+        border-color: var(--lab-accent-strong) !important;
+        background: var(--lab-accent-strong) !important;
+        color: #fbf9f3 !important;
+      }
+
+      .stButton > button:focus-visible, .stDownloadButton > button:focus-visible {
+        outline: 2px solid var(--lab-accent) !important;
+        outline-offset: 2px !important;
+      }
+
+      .stAlert {
+        border: 1px solid var(--lab-line-strong);
+        background: rgba(251, 249, 243, 0.92) !important;
+      }
+
+      div[data-baseweb="notification"] {
+        border-radius: 10px;
+      }
+
+      pre, code, div[data-testid="stCodeBlock"] {
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace !important;
+      }
+
+      pre {
+        border: 1px solid rgba(59, 79, 196, 0.18) !important;
+        border-left: 3px solid rgba(59, 79, 196, 0.45) !important;
+        border-radius: 10px !important;
+        background: rgba(25, 22, 47, 0.045) !important;
+      }
+
+      blockquote {
+        margin: 1rem 0;
+        padding: 0.8rem 1rem;
+        border-left: 3px solid rgba(59, 79, 196, 0.45);
+        border-radius: 0 10px 10px 0;
+        background: rgba(59, 79, 196, 0.07);
+        color: var(--lab-muted);
+      }
+
+      hr {
+        border-color: var(--lab-line) !important;
+      }
+    </style>
+    """,
+    unsafe_allow_html=True,
 )
+
+st.markdown(
+    """
+    <section class="lab-hero">
+      <h1 class="lab-heading">Literature Evidence Workbench</h1>
+      <p class="lab-subtitle"><strong>From research questions to source-linked draft evidence.</strong></p>
+      <p class="lab-subtitle">Search biomedical literature, extract experimental findings, and inspect source quotes and automated review flags. All outputs are drafts requiring human review.</p>
+    </section>
+    """,
+    unsafe_allow_html=True,
+)
+
+with st.expander("Scope and limitations"):
+    st.markdown(
+        """
+        - Searches a capped set of PubMed results and accessible source material; does not provide comprehensive literature coverage.
+        - Passage ranking uses lexical matching and does not establish scientific relevance.
+        - Quote grounding checks source text and provenance, not scientific correctness.
+        - Optional LLM field review is an automated review aid, not scientist approval or study-quality assessment.
+        - Does not generate planner-ready scenarios or modify Labyrinth scientific state.
+        """
+    )
 
 mode = st.radio("Mode", ["View saved development run", "Generate new draft report"], horizontal=True)
 
