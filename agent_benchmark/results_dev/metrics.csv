@@ -1,0 +1,3 @@
+policy,cases,n,accuracy,missed_go_rate,false_go_rate,mean_cost,mean_time,mean_experiments,mean_cost_when_correct,early_stop_rate,undecided,invalid_actions,llm_errors,tokens
+labyrinth_rules,split=dev,8,1.0,0.0,0.0,16.5,11.75,4.5,16.5,0.0,0,,,
+llm_agent,split=dev,8,1.0,0.0,0.0,14.625,10.875,4.25,14.625,0.0,0,0,0,93571
