@@ -161,19 +161,8 @@
       "pmcid": "PMC13433490",
       "passage_id": "PMC13433490:p15",
       "relevant_experimental_finding_present": "no",
-      "findings": [
-        {
-          "intervention": "propranolol monotherapy (n = 22) vs. propranolol plus prednisone (n = 23)",
-          "biological_model": "45 eligible infants (from 49 total included patients; mean age 36.1 days) with diffuse infantile hepatic haemangioma (IHH)",
-          "experiment": "randomization and baseline demographic and clinical comparison (Chi-square test, Mann–Whitney U test, Fisher's exact test)",
-          "endpoint": "baseline demographics and disease characteristics (sex, age, gestational age, cutaneous IH, maximal tumor dimension, hypothyroidism, TSH, cardiomegaly, heart failure)",
-          "finding": "No treatment efficacy outcome reported yet; 45 eligible patients were randomly assigned to propranolol monotherapy (n = 22) or propranolol plus prednisone (n = 23), with hypothyroidism (97.8%) and cardiomegaly (77.8%) as the most common baseline complications, and no statistically significant differences in baseline demographics or disease characteristics between the two groups (all P > 0.48).",
-          "outcome_label": "not_determinable",
-          "supporting_text": "Amongst these patients, 45 were eligible and randomly assigned to receive propranolol monotherapy (n = 22) or propranolol plus prednisone (n = 23). Mean age at baseline was 36.1 days (range: 1.0–175.0 days). Indications for treatment included symptoms (e.g., failure to thrive and abdominal distention) and/or complications (e.g., hypothyroidism and high-output congestive cardiac failure). The most common complications were hypothyroidism (97.8%) and cardiomegaly (77.8%). The two groups were similar with respect to demographics and baseline disease characteristics (Table 1).",
-          "reviewer_notes": "Verify exact passage_id against your dataset. Marked 'relevant_experimental_finding_present': 'no' and 'outcome_label': 'not_determinable' because this passage reports only baseline cohort characteristics and randomization balance (Table 1) rather than post-treatment experimental efficacy or safety outcomes. Note also a minor discrepancy in the text vs. Table 1 for cardiomegaly (text states 77.8% overall, while Table 1 lists 13/22 [59.1%] and 13/23 [56.5%])."
-        }
-      ],
-      "reviewer_notes": "Baseline patient demographics and disease characteristics passage for randomized diffuse IHH trial; no post-intervention treatment outcomes reported."
+      "findings": [],
+      "reviewer_notes": "This passage reports baseline patient characteristics and randomization balance, not post-intervention efficacy or safety outcomes. Therefore, no relevant experimental finding is annotated for this extraction task."
     },
     {
       "pmid": "42449025",
