@@ -22,229 +22,229 @@
       "pmid": "36478294",
       "pmcid": "PMC9899165",
       "passage_id": "PMC9899165:p2",
-      "relevant_experimental_finding_present": "",
+      "relevant_experimental_finding_present": "no",
       "findings": [
         {
-          "intervention": "",
-          "biological_model": "",
-          "experiment": "",
-          "endpoint": "",
+          "intervention": "propanolol and hydrophilic beta-blocker",
+          "biological_model": "school-aged children who had been treated for IH during infancy",
+          "experiment": "investigation and comparison of long-term neurocognitive outcomes",
+          "endpoint": "long-term neurocognitive outcomes (working memory, processing speed, and attention)",
           "finding": "",
-          "outcome_label": "",
-          "supporting_text": "",
-          "reviewer_notes": ""
+          "outcome_label": "not_determinable",
+          "supporting_text": "Therefore, the aim of this study was to investigate and compare long-term neurocognitive outcomes (i.e., working memory, processing speed, and attention) in school-aged children who had been treated with either propranolol or atenolol for IH during infancy.",
+          "reviewer_notes": "Only background information; no experimental finding reported."
         }
       ],
-      "reviewer_notes": ""
+      "reviewer_notes": "Background and study objective passage only"
     },
     {
       "pmid": "36478294",
       "pmcid": "PMC9899165",
       "passage_id": "PMC9899165:p22",
-      "relevant_experimental_finding_present": "",
+      "relevant_experimental_finding_present": "yes",
       "findings": [
         {
-          "intervention": "",
-          "biological_model": "",
-          "experiment": "",
-          "endpoint": "",
-          "finding": "",
-          "outcome_label": "",
-          "supporting_text": "",
-          "reviewer_notes": ""
+          "intervention": "propranolol (n = 36) vs. atenolol (n = 69) treatment",
+          "biological_model": "children treated for infantile hemangioma (IH)",
+          "experiment": "neurocognitive functioning assessments (WISC-V-NL, NEPSY-II-NL, RAVLT, BRIEF, CSHQ) analyzed with univariate tests and multivariable/logistic regression adjusted for covariates",
+          "endpoint": "Cognitive Proficiency Index (CPI; primary outcome) and secondary outcomes (General Ability Index, Full-scale IQ, visual spatial memory, narrative memory, auditory memory, executive functioning, and sleep behavior)",
+          "finding": "Primary outcome CPI scores did not significantly differ between children treated with propranolol (M = 98.9, SD = 17.4) and atenolol (M = 101.6, SD = 12.8; p = 0.38), including after adjusting for confounders (p = 0.81). None of the secondary neurocognitive or sleep behavior outcomes significantly differed between the two groups (all p > 0.002 Dunn-Šidák threshold).",
+          "outcome_label": "supportive",
+          "supporting_text": "The primary outcome measure CPI was normally distributed and did not differ between children treated with propranolol (M = 98.9, SD = 17.4) and children treated with atenolol (M = 101.6, SD = 12.8; p = 0.38) (Table 2). Similarly, analysis corrected for confounders showed no significant effect of beta-blocker type on CPI scores (p = 0.81). None of the secondary outcomes differed between the two groups.",
+          "reviewer_notes": "Note that in Table 2, covariate-adjusted auditory memory (RAVLT) had p = 0.036 (immediate recall) and p = 0.039 (delayed recall), which the authors treat as non-significant against their Dunn–Šidák corrected threshold of p < 0.002 for secondary outcomes. Confirm whether 'supportive' or 'contradictory' is expected based on your benchmark hypothesis (i.e., whether the hypothesis tests equivalence/no difference between beta-blockers vs. lipophilic propranolol causing worse neurocognitive deficits)"
         }
       ],
-      "reviewer_notes": ""
+      "reviewer_notes": "Reports primary and secondary statistical comparisons between propranolol and atenolol groups with full Table 2 data."
     },
     {
       "pmid": "36478294",
       "pmcid": "PMC9899165",
       "passage_id": "PMC9899165:p23",
-      "relevant_experimental_finding_present": "",
+      "relevant_experimental_finding_present": "yes",
       "findings": [
         {
-          "intervention": "",
-          "biological_model": "",
-          "experiment": "",
-          "endpoint": "",
-          "finding": "",
-          "outcome_label": "",
-          "supporting_text": "",
-          "reviewer_notes": ""
+          "intervention": "beta-blocker treatment (propranolol or atenolol, combined n = 105) compared against general Dutch population norm data",
+          "biological_model": "children treated with beta-blockers for infantile hemangioma (IH)",
+          "experiment": "neurocognitive functioning assessments (WISC-V-NL, NEPSY-II-NL, RAVLT, BRIEF, CSHQ) compared to normed scores using one-sample t tests, one-sample Wilcoxon signed-rank tests, and chi-square tests",
+          "endpoint": "Cognitive Proficiency Index (CPI; primary outcome) and secondary outcomes (General Ability Index, Full-scale IQ, visual spatial memory, narrative memory, auditory memory, executive functioning, and sleep behavior)",
+          "finding": "Primary outcome CPI scores in beta-blocker-treated children (M = 100.7, SD = 14.5) did not significantly differ from population norm data (M = 100, SD = 15; p = 0.64, Cohen's d = 0.07). All secondary outcomes except the BRIEF also did not significantly differ from test norms (p > 0.002 Dunn–Šidák threshold); on the BRIEF, parents reported significantly lower (better) executive functioning scores than norms across Behavioral Regulation Index (Mdn = 40.0 vs. 50, p < 0.001, r = 0.59), Metacognition Index (Mdn = 42.0 vs. 50, p < 0.001, r = 0.59), and Total Score (Mdn = 40.0 vs. 50, p < 0.001, r = 0.61).",
+          "outcome_label": "supportive",
+          "supporting_text": "The sample mean of the primary outcome CPI (M = 100.7, SD = 14.5) was not significantly different from norm data (M = 100, SD = 15; p = 0.64); the effect size was small (Table 3). Scores on all secondary outcomes, with the exception of the BRIEF, did not differ from norm scores. Parents of children treated with beta-blockers scored significantly lower (i.e., better) than test norms on the BRIEF, with a large effect size.",
+          "reviewer_notes": "Verify passage_id numbering against your dataset (e.g., p24 vs. p23). In Table 3, auditory memory (RAVLT immediate recall p = 0.026, delayed recall p = 0.013) and sleep behavior (CSHQ p = 0.03) had uncorrected p < 0.05, but did not meet the authors' Dunn–Šidák significance threshold of p < 0.002 for secondary outcomes. Confirm 'supportive' vs. 'contradictory' depending on whether your benchmark hypothesis tests neurocognitive safety/equivalence to population norms vs. beta-blocker-induced neurocognitive impairment."
         }
       ],
-      "reviewer_notes": ""
+      "reviewer_notes": "Reports statistical comparisons of combined beta-blocker-treated children against general Dutch population norms across primary and secondary neurocognitive outcomes (Table 3)."
     },
     {
       "pmid": "36478294",
       "pmcid": "PMC9899165",
       "passage_id": "PMC9899165:p24",
-      "relevant_experimental_finding_present": "",
+      "relevant_experimental_finding_present": "yes",
       "findings": [
         {
-          "intervention": "",
-          "biological_model": "",
-          "experiment": "",
-          "endpoint": "",
-          "finding": "",
-          "outcome_label": "",
-          "supporting_text": "",
-          "reviewer_notes": ""
+          "intervention": "beta-blocker treatment (propranolol or atenolol; stratified by sex: males n = 20 vs. females, and study males vs. 1:1 matched Dutch general population males)",
+          "biological_model": "school-aged children treated with beta-blockers for infantile hemangioma (IH), specifically comparing male (n = 20) and female subgroups",
+          "experiment": "post hoc subgroup analyses using Mann–Whitney U tests comparing neurocognitive scores (WISC-V-NL) by sex and against 1:1 matched normative male data (matched on sex, mother's education, and age)",
+          "endpoint": "Cognitive Proficiency Index (CPI) and Full-Scale IQ (FSIQ), as well as other secondary neurocognitive outcomes",
+          "finding": "Males treated with beta-blockers (n = 20) had a significantly lower mean CPI (M = 92.4, SD = 10.3) than treated females (M = 102.7, SD = 14.7; 10.3 IQ points lower, p = 0.001, r = 0.32), seemingly independent of beta-blocker type, as well as a smaller sex difference in FSIQ (p = 0.009, r = 0.25), with no sex differences in other secondary outcomes or baseline/treatment variables. Compared to 1:1 matched males from the Dutch general population (M = 104.8, SD = 13.6), treated males had a significantly lower mean CPI by 12.4 IQ points (p = 0.003, r = 0.46).",
+          "outcome_label": "mixed_inconclusive",
+          "supporting_text": "Post hoc analyses showed that the CPI mean of males (M = 92.4, SD = 10.3) was 10.3 IQ points lower than the CPI mean of females (M = 102.7, SD = 14.7). Considering the small number of males (n = 20), we performed a Mann–Whitney U test to compare medians. The sex difference was significant (p = 0.001), with a medium effect size (r = 0.32). ... The CPI mean of males in the study sample was 12.4 IQ points lower than the CPI mean of matched males from the general population (M = 104.8, SD = 13.6), which was significant (Mann–Whitney U test, p = 0.003) with a medium effect size (r = 0.46).",
+          "reviewer_notes": "Verify exact passage_id against your dataset (e.g., p25 or p26). Marked as 'mixed_inconclusive' because this is an exploratory post hoc subgroup finding with a small male sample (n = 20) that diverges from the main cohort's null findings (where overall CPI matched norms and did not differ by drug type), though it could be labeled 'contradictory' if evaluated strictly against the null hypothesis of no long-term neurocognitive deficits after beta-blocker treatment."
         }
       ],
-      "reviewer_notes": ""
+      "reviewer_notes": "Reports exploratory post hoc analyses showing lower CPI scores in beta-blocker-treated males (n = 20) compared to both treated females and 1:1 matched normative males."
     },
     {
       "pmid": "37335657",
       "pmcid": "PMC10256395",
       "passage_id": "PMC10256395:p3",
-      "relevant_experimental_finding_present": "",
+      "relevant_experimental_finding_present": "no",
       "findings": [
         {
-          "intervention": "",
-          "biological_model": "",
-          "experiment": "",
-          "endpoint": "",
-          "finding": "",
-          "outcome_label": "",
-          "supporting_text": "",
-          "reviewer_notes": ""
+          "intervention": "oral propranolol treatment",
+          "biological_model": "51 children with proliferative infantile hemangiomas",
+          "experiment": "retrospective analysis observing the effect of oral propranolol on physical and intellectual development during treatment",
+          "endpoint": "physical development and intellectual development (covering gross motor, fine motor, adaptability, language, and social behavior)",
+          "finding": "No experimental finding reported; passage only provides background on intelligence development and states the retrospective study objective.",
+          "outcome_label": "not_determinable",
+          "supporting_text": "This study retrospectively analyzed the development of 51 children with proliferative infantile hemangiomas while being treated with propranolol, and observed the effect of oral propranolol on physical development and intellectual development in children.",
+          "reviewer_notes": "Verify pmid and exact passage_id from your dataset. Non-result control passage describing background and study design/aim without reporting outcomes."
         }
       ],
-      "reviewer_notes": ""
+      "reviewer_notes": "Introduction/background passage only; no experimental results reported."
     },
     {
       "pmid": "37335657",
       "pmcid": "PMC10256395",
       "passage_id": "PMC10256395:p10",
-      "relevant_experimental_finding_present": "",
+      "relevant_experimental_finding_present": "yes",
       "findings": [
         {
-          "intervention": "",
-          "biological_model": "",
-          "experiment": "",
-          "endpoint": "",
-          "finding": "",
-          "outcome_label": "",
-          "supporting_text": "",
-          "reviewer_notes": ""
+          "intervention": "propranolol treatment",
+          "biological_model": "51 children with proliferative infantile hemangioma",
+          "experiment": "clinical observation/monitoring of treatment completion and adverse reactions during propranolol therapy",
+          "endpoint": "treatment completion rate and incidence/severity of adverse reactions (including heart rate, blood pressure, respiratory symptoms, annoyance, and sleep disturbances)",
+          "finding": "All 51 children successfully completed propranolol treatment. Five patients experienced mostly mild adverse reactions limited to annoyance and disturbed sleep during early treatment, and no serious systemic adverse reactions (such as abnormal heart rate, blood pressure, or respiratory symptoms) occurred.",
+          "outcome_label": "supportive",
+          "supporting_text": "All 51 children completed the treatment successfully. Among the patients, 5 cases experienced adverse reactions, which were mostly mild and limited to annoyance and disturbed sleep during the early stages of treatment. No serious systemic adverse reactions such as abnormal heart rate, blood pressure and respiratory symptoms occurred and the treatment was stopped.",
+          "reviewer_notes": "Note a slight grammatical ambiguity in the source text ('and the treatment was stopped' at the end of the last sentence), which appears to mean treatment was not stopped due to serious systemic adverse reactions (consistent with the first sentence stating all 51 children completed treatment successfully)."
         }
       ],
-      "reviewer_notes": ""
+      "reviewer_notes": "Reports treatment completion and safety/adverse event outcomes for 51 children treated with propranolol."
     },
     {
       "pmid": "37335657",
       "pmcid": "PMC10256395",
       "passage_id": "PMC10256395:p11",
-      "relevant_experimental_finding_present": "",
+      "relevant_experimental_finding_present": "yes",
       "findings": [
         {
-          "intervention": "",
-          "biological_model": "",
-          "experiment": "",
-          "endpoint": "",
-          "finding": "",
-          "outcome_label": "",
-          "supporting_text": "",
-          "reviewer_notes": ""
+          "intervention": "propranolol treatment (before vs. 3, 6, and 9 months after treatment)",
+          "biological_model": "children with proliferative infantile hemangioma (followed up at 3 months [n = 16], 6 months [n = 13], and 9 months [n = 7] post-treatment)",
+          "experiment": "physical development examination comparing pre-treatment and post-treatment height and weight grade indexes",
+          "endpoint": "height and weight grade indexes",
+          "finding": "Comparison of height and weight grade indexes before and after propranolol treatment (at 3, 6, and 9 months post-treatment) showed no statistically significant difference (P > 0.05).",
+          "outcome_label": "supportive",
+          "supporting_text": "Sixteen cases were examined for physical development followed up 3 months after treatment, 13 cases were followed up 6 months after treatment, and 7 cases were followed up 9 months after treatment. The height and weight grade indexes after treatment were compared with those before treatment, and the difference was not statistically significant (P > .05). (Fig. 1 and Fig. 2).",
+          "reviewer_notes": "Labeled 'supportive' under the premise that propranolol does not negatively impact physical growth/development (no significant change in height or weight grade indexes). Note small follow-up sample sizes across time points (n = 16, 13, and 7)."
         }
       ],
-      "reviewer_notes": ""
+      "reviewer_notes": "Reports longitudinal physical development outcomes (height and weight grade indexes) at 3, 6, and 9 months after propranolol treatment."
     },
     {
       "pmid": "37335657",
       "pmcid": "PMC10256395",
       "passage_id": "PMC10256395:p14",
-      "relevant_experimental_finding_present": "",
+      "relevant_experimental_finding_present": "yes",
       "findings": [
         {
-          "intervention": "",
-          "biological_model": "",
-          "experiment": "",
-          "endpoint": "",
-          "finding": "",
-          "outcome_label": "",
-          "supporting_text": "",
-          "reviewer_notes": ""
+          "intervention": "propranolol treatment (evaluated before intervention vs. 3, 6, and 9 months after treatment)",
+          "biological_model": "children with proliferative infantile hemangioma (followed up at 3 months [n = 18], 6 months [n = 16], and 9 months [n = 14] post-treatment)",
+          "experiment": "intelligence development assessment comparing pre-treatment and post-treatment Developmental Quotient (DQ) scores",
+          "endpoint": "Developmental Quotient (DQ) score",
+          "finding": "At 3 months post-treatment (n = 18), DQ scores did not significantly differ from pre-treatment (98.54 ± 17.81 vs. 92.23 ± 8.50, P = .19). However, at 6 months post-treatment (n = 16), DQ scores significantly decreased from 106.9 ± 14.79 before treatment to 88.59 ± 10.11 after treatment (P < .05), and at 9 months post-treatment (n = 14), DQ scores also significantly decreased from 100.8 ± 17.86 before treatment to 89.09 ± 10.26 after treatment (P < .05).",
+          "outcome_label": "mixed_inconclusive",
+          "supporting_text": "There were 18 cases that had a follow-up visit 3 months after treatment. The DQ score was 98.54 ± 17.81 before the intervention, and 92.23 ± 8.50 after the intervention. There was no statistically significant difference in DQ before and after treatment (P = .19). There were 16 cases that had follow-up visits 6 months after treatment. The DQ score was 106.9 ± 14.79 before treatment, and decreased to 88.59 ± 10.11 after treatment. There was a significant decrease in the DQ after treatment (P < .05). There were 14 cases with a follow-up visit 9 months after treatment, dq100.8 ± 17.86 before treatment, dq89.09 ± 10.26 after treatment. There was a significant decrease in the DQ after treatment (P < .05). (Fig. 3).",
+          "reviewer_notes": "Labeled 'mixed_inconclusive' because DQ showed no significant change at 3 months (P = .19) but significantly decreased at 6 and 9 months (P < .05) in small longitudinal subgroups (n = 18, 16, and 14); if evaluated strictly against a hypothesis that propranolol has no adverse neurodevelopmental effect, this could alternatively be labeled 'contradictory'."
         }
       ],
-      "reviewer_notes": ""
+      "reviewer_notes": "Reports longitudinal Developmental Quotient (DQ) outcomes at 3, 6, and 9 months after propranolol treatment."
     },
     {
       "pmid": "42449025",
       "pmcid": "PMC13433490",
       "passage_id": "PMC13433490:p1",
-      "relevant_experimental_finding_present": "",
+      "relevant_experimental_finding_present": "no",
       "findings": [
         {
           "intervention": "",
-          "biological_model": "",
+          "biological_model": "paediatric patients with infantile hepatic haemangiomas (IHHs), specifically multifocal and diffuse subtypes",
           "experiment": "",
           "endpoint": "",
-          "finding": "",
-          "outcome_label": "",
-          "supporting_text": "",
-          "reviewer_notes": ""
+          "finding": "No experimental finding reported; passage provides general clinical background on the classification, pathology, complications, and mortality risk of diffuse versus multifocal infantile hepatic haemangiomas.",
+          "outcome_label": "not_determinable",
+          "supporting_text": "Evidence suggests that diffuse IHHs display serious clinical presentations and can result in severe complications such as hypothyroidism, high-output congestive cardiac failure, hepatic failure, abdominal compartment syndrome and respiratory distress [4–6]. Clinically, patients with diffuse IHHs have a higher risk of mortality than those with multifocal IHHs.",
+          "reviewer_notes": "Introduction/background passage only; no intervention, experiment, or new study results are reported. Population discussed is specifically hepatic hemangioma (diffuse and multifocal IHH), not cutaneous IH."
         }
       ],
-      "reviewer_notes": ""
+      "reviewer_notes": "Background passage describing infantile hepatic haemangioma subtypes and clinical severity; no experimental findings present."
     },
     {
       "pmid": "42449025",
       "pmcid": "PMC13433490",
       "passage_id": "PMC13433490:p15",
-      "relevant_experimental_finding_present": "",
+      "relevant_experimental_finding_present": "no",
       "findings": [
         {
-          "intervention": "",
-          "biological_model": "",
-          "experiment": "",
-          "endpoint": "",
-          "finding": "",
-          "outcome_label": "",
-          "supporting_text": "",
-          "reviewer_notes": ""
+          "intervention": "propranolol monotherapy (n = 22) vs. propranolol plus prednisone (n = 23)",
+          "biological_model": "45 eligible infants (from 49 total included patients; mean age 36.1 days) with diffuse infantile hepatic haemangioma (IHH)",
+          "experiment": "randomization and baseline demographic and clinical comparison (Chi-square test, Mann–Whitney U test, Fisher's exact test)",
+          "endpoint": "baseline demographics and disease characteristics (sex, age, gestational age, cutaneous IH, maximal tumor dimension, hypothyroidism, TSH, cardiomegaly, heart failure)",
+          "finding": "No treatment efficacy outcome reported yet; 45 eligible patients were randomly assigned to propranolol monotherapy (n = 22) or propranolol plus prednisone (n = 23), with hypothyroidism (97.8%) and cardiomegaly (77.8%) as the most common baseline complications, and no statistically significant differences in baseline demographics or disease characteristics between the two groups (all P > 0.48).",
+          "outcome_label": "not_determinable",
+          "supporting_text": "Amongst these patients, 45 were eligible and randomly assigned to receive propranolol monotherapy (n = 22) or propranolol plus prednisone (n = 23). Mean age at baseline was 36.1 days (range: 1.0–175.0 days). ... The most common complications were hypothyroidism (97.8%) and cardiomegaly (77.8%). The two groups were similar with respect to demographics and baseline disease characteristics (Table 1).",
+          "reviewer_notes": "Verify exact passage_id against your dataset. Marked 'relevant_experimental_finding_present': 'no' and 'outcome_label': 'not_determinable' because this passage reports only baseline cohort characteristics and randomization balance (Table 1) rather than post-treatment experimental efficacy or safety outcomes. Note also a minor discrepancy in the text vs. Table 1 for cardiomegaly (text states 77.8% overall, while Table 1 lists 13/22 [59.1%] and 13/23 [56.5%])."
         }
       ],
-      "reviewer_notes": ""
+      "reviewer_notes": "Baseline patient demographics and disease characteristics passage for randomized diffuse IHH trial; no post-intervention treatment outcomes reported."
     },
     {
       "pmid": "42449025",
       "pmcid": "PMC13433490",
       "passage_id": "PMC13433490:p17",
-      "relevant_experimental_finding_present": "",
+      "relevant_experimental_finding_present": "yes",
       "findings": [
         {
-          "intervention": "",
-          "biological_model": "",
-          "experiment": "",
-          "endpoint": "",
-          "finding": "",
-          "outcome_label": "",
-          "supporting_text": "",
-          "reviewer_notes": ""
+          "intervention": "propranolol monotherapy (n = 22) vs. propranolol plus prednisone (n = 23)",
+          "biological_model": "patients with diffuse infantile hepatic haemangioma (IHH)",
+          "experiment": "randomized clinical trial comparing primary and secondary efficacy endpoints using Chi-square and Fisher's exact tests",
+          "endpoint": "proportion of patients achieving a lesion response at week 4 (primary outcome), lesion response during weeks 1–3, TSH stabilization during weeks 1–4, and overall volumetric response at 6 months (secondary outcomes)",
+          "finding": "At week 4, a significantly higher proportion of patients achieved a lesion response in the propranolol plus prednisone group compared with the propranolol monotherapy group (91.3% [21/23] vs. 59.1% [13/22]; difference: 32.2%, 95% CI = 6.9%–53.5%, P = 0.007). Combination therapy also resulted in significantly higher lesion response rates at weeks 1, 2, and 3 (P = 0.023, P = 0.005, P = 0.009), higher TSH stabilization rates in hypothyroid patients at weeks 2, 3, and 4 (P = 0.017, P = 0.017, P = 0.027), and higher overall volumetric response at 6 months (91.3% vs. 63.6%, P = 0.026).",
+          "outcome_label": "supportive",
+          "supporting_text": "For the primary outcome, the proportion of patients who achieved a lesion response at week 4 was greater in the propranolol plus prednisone group than in the propranolol monotherapy group (91.3% vs. 59.1%; difference: 32.2%; 95% CI = 6.9%–53.5%; P = 0.007) (Table 2).",
+          "reviewer_notes": "Population is specifically diffuse infantile hepatic haemangioma (IHH), not cutaneous infantile hemangioma. Labeled 'supportive' relative to the trial's primary efficacy comparison showing superior early lesion response and volumetric/TSH outcomes with propranolol plus prednisone over propranolol monotherapy (though if evaluating propranolol monotherapy alone against combination therapy, confirm whether your team codes inferiority of monotherapy as 'contradictory')."
         }
       ],
-      "reviewer_notes": ""
+      "reviewer_notes": "Reports primary (week 4 lesion response) and secondary efficacy outcomes (weeks 1–3 lesion response, weeks 1–4 TSH stabilization, 6-month volumetric response) from a randomized trial in diffuse IHH."
     },
     {
       "pmid": "42449025",
       "pmcid": "PMC13433490",
       "passage_id": "PMC13433490:p19",
-      "relevant_experimental_finding_present": "",
+      "relevant_experimental_finding_present": "yes",
       "findings": [
         {
-          "intervention": "",
-          "biological_model": "",
-          "experiment": "",
-          "endpoint": "",
-          "finding": "",
-          "outcome_label": "",
-          "supporting_text": "",
-          "reviewer_notes": ""
+          "intervention": "propranolol monotherapy (n = 22) vs. propranolol plus prednisone (n = 23)",
+          "biological_model": "patients with diffuse infantile hepatic haemangioma (IHH) in the safety population (who received at least one dose of trial treatment)",
+          "experiment": "safety and tolerance evaluation over 24 weeks of treatment using CTCAE v4.0, with group comparisons via Fisher's exact test and Chi-square test",
+          "endpoint": "incidence of serious and non-serious treatment-emergent/treatment-related adverse events (agitation, sleep disturbance, diarrhea, cool extremities, hypotension, growth disability, and total AEs)",
+          "finding": "No serious treatment-emergent adverse events (CTCAE v4.0 grade 3 or 4, persistent hypotension, persistent bradycardia, or intolerable CNS effects) occurred in either group (0 vs. 0). Total adverse events (10 vs. 12, P = 0.652) and individual adverse events—most commonly agitation (3 vs. 4, P = 1.000) and sleep disturbance (2 vs. 4, P = 0.665)—were comparable between propranolol monotherapy and propranolol plus prednisone, with one case of transient hypotension in the monotherapy group resolving without sequelae or regimen change.",
+          "outcome_label": "supportive",
+          "supporting_text": "There were no serious treatment-emergent adverse events (CTCAE v4.0 grade 3 or 4). Common AEs included agitation and sleep disturbance (Table 3). Hypotension was noted in one patient in the propranolol monotherapy group; this was transient and without sequelae. The patient continued propranolol treatment without changing regimen. The total numbers of AEs and individual AEs were comparable between the two groups.",
+          "reviewer_notes": "Population is specifically diffuse infantile hepatic haemangioma (IHH). Labeled 'supportive' as the data demonstrate comparable safety and tolerability without serious adverse events when adding prednisone to propranolol versus propranolol monotherapy."
         }
       ],
-      "reviewer_notes": ""
+      "reviewer_notes": "Reports 24-week safety and treatment-related adverse event comparisons between propranolol monotherapy and propranolol plus prednisone in diffuse IHH (Table 3)."
     }
   ]
 }
