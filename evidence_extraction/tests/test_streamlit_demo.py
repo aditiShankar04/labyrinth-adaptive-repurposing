@@ -1,0 +1,216 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from evidence_extraction.streamlit_demo import (
+    DemoConfig,
+    build_passage_query,
+    build_pubmed_query,
+    combine_run_outputs,
+    extraction_coverage,
+    load_saved_development_run,
+    make_selected_corpus,
+    prepare_recovery_run,
+    run_demo_pipeline,
+    write_json,
+)
+
+
+class FakeNcbiClient:
+    request_count = 0
+
+    def search_pubmed(self, query, max_results):
+        return {"count": 1, "pmids": ["111"]}
+
+    def fetch_pubmed_xml(self, pmids):
+        return """<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>111</PMID><Article><Journal><JournalIssue><PubDate><Year>2026</Year></PubDate></JournalIssue><Title>J</Title></Journal><ArticleTitle>Drug disease paper</ArticleTitle><Abstract><AbstractText Label="RESULTS">Drug reduced lesion size in disease.</AbstractText></Abstract><PublicationTypeList><PublicationType>Journal Article</PublicationType></PublicationTypeList></Article></MedlineCitation><PubmedData><ArticleIdList><ArticleId IdType="pmc">PMC111</ArticleId></ArticleIdList></PubmedData></PubmedArticle></PubmedArticleSet>"""
+
+    def fetch_pmc_xml(self, pmcid):
+        return """<pmc-articleset><article><body><sec><title>Results</title><p>Drug reduced lesion size in disease.</p></sec></body></article></pmc-articleset>"""
+
+
+class FakeExtractClient:
+    def extract_passage(self, context):
+        return json.dumps({
+            "records": [
+                {
+                    "experiment": "assay",
+                    "outcome_label": "supportive",
+                    "supporting_text": context["text"],
+                    "endpoint": "lesion size",
+                    "biological_model": "disease",
+                    "intervention": "Drug",
+                    "finding": "Drug reduced lesion size in disease.",
+                }
+            ]
+        })
+
+
+def fake_extract_factory(api_key, model):
+    return FakeExtractClient()
+
+
+class StreamlitDemoHelperTests(unittest.TestCase):
+    def test_query_builders(self):
+        self.assertEqual(build_pubmed_query("drug", "disease"), "(drug) AND (disease)")
+        self.assertNotIn("question", build_pubmed_query("drug", "disease"))
+        self.assertEqual(build_passage_query("drug", "disease", "question"), "drug disease question")
+
+    def test_pubmed_topic_keywords_are_optional(self):
+        self.assertEqual(build_pubmed_query("drug", "disease", topic_keywords=""), "(drug) AND (disease)")
+        self.assertEqual(build_pubmed_query("drug", "disease", topic_keywords="cAMP OR MAPK"), "(drug) AND (disease) AND (cAMP OR MAPK)")
+        self.assertNotIn("natural language question", build_pubmed_query("drug", "disease", topic_keywords="cAMP"))
+        self.assertIn("natural language question", build_passage_query("drug", "disease", "natural language question"))
+
+    def test_pubmed_pmc_filter_is_optional(self):
+        self.assertNotIn('"pubmed pmc"[sb]', build_pubmed_query("drug", "disease"))
+        self.assertEqual(build_pubmed_query("drug", "disease", require_full_text=True), '(drug) AND (disease) AND ("pubmed pmc"[sb])')
+        self.assertEqual(
+            build_pubmed_query("drug", "disease", topic_keywords="cAMP", require_full_text=True),
+            '(drug) AND (disease) AND (cAMP) AND ("pubmed pmc"[sb])',
+        )
+
+    def test_make_selected_corpus_keeps_only_selected_passages(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            corpus = Path(temp_dir) / "corpus"
+            paper_path = corpus / "papers" / "PMID111.json"
+            paper_path.parent.mkdir(parents=True)
+            paper_path.write_text(json.dumps({
+                "pmid": "111",
+                "pmcid": "PMC111",
+                "title": "Paper",
+                "passages": [
+                    {"passage_id": "PMC111:p1", "section": "results", "section_title": "Results", "kind": "paragraph", "text": "keep me"},
+                    {"passage_id": "PMC111:p2", "section": "results", "section_title": "Results", "kind": "paragraph", "text": "drop me"},
+                ],
+            }))
+            out = Path(temp_dir) / "selected"
+            manifest = make_selected_corpus(corpus, [{"pmid": "111", "passage_id": "PMC111:p1", "text": "keep me"}], out)
+            selected = json.loads((out / "papers" / "PMID111.json").read_text())
+
+            self.assertEqual(manifest["passage_count"], 1)
+            self.assertEqual([p["passage_id"] for p in selected["passages"]], ["PMC111:p1"])
+
+    def test_pipeline_runs_with_mocked_clients(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            config = DemoConfig(drug="Drug", disease="disease", question="lesion size", max_papers=1, max_passages=1)
+            old_key = __import__("os").environ.get("GROQ_API_KEY")
+            __import__("os").environ["GROQ_API_KEY"] = "test-key"
+            try:
+                result = run_demo_pipeline(
+                    config,
+                    Path(temp_dir) / "run",
+                    ncbi_client=FakeNcbiClient(),
+                    groq_client_factory=fake_extract_factory,
+                )
+            finally:
+                if old_key is None:
+                    __import__("os").environ.pop("GROQ_API_KEY", None)
+                else:
+                    __import__("os").environ["GROQ_API_KEY"] = old_key
+
+            self.assertEqual(result["status"], "complete")
+            self.assertEqual(result["counts"]["candidate_records"], 1)
+            self.assertTrue(result["markdown_report"].exists())
+
+    def test_extraction_coverage_distinguishes_empty_and_failure(self):
+        coverage = extraction_coverage({"passages": [
+            {"pmid": "1", "passage_id": "p1", "status": "ok", "candidate_count": 0},
+            {"pmid": "2", "passage_id": "p2", "status": "error", "candidate_count": 0, "error_code": "API_ERROR", "message": "429"},
+        ]})
+
+        self.assertTrue(coverage["partial"])
+        self.assertEqual(coverage["successfully_processed_passages"], 1)
+        self.assertEqual(coverage["successful_empty_extractions"], 1)
+        self.assertEqual(coverage["failed_passages"], 1)
+
+    def test_prepare_recovery_run_uses_only_failed_passages(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            run = Path(temp_dir) / "run"
+            write_json(run / "run_config.json", {"model": "qwen/qwen3.8-27b"})
+            write_json(run / "extraction_report.json", {"passages": [
+                {"pmid": "111", "passage_id": "PMC111:p1", "status": "ok", "candidate_count": 1},
+                {"pmid": "111", "passage_id": "PMC111:p2", "status": "error", "candidate_count": 0, "error_code": "API_ERROR", "message": "429"},
+            ]})
+            write_json(run / "selected_corpus" / "papers" / "PMID111.json", {
+                "pmid": "111",
+                "pmcid": "PMC111",
+                "title": "Paper",
+                "passages": [
+                    {"passage_id": "PMC111:p1", "section": "results", "section_title": "Results", "kind": "paragraph", "text": "success"},
+                    {"passage_id": "PMC111:p2", "section": "results", "section_title": "Results", "kind": "paragraph", "text": "failed"},
+                ],
+            })
+
+            recovery = prepare_recovery_run(run, base_dir=Path(temp_dir))
+            recovered_paper = json.loads((recovery["recovery_dir"] / "selected_corpus_failed" / "papers" / "PMID111.json").read_text())
+
+            self.assertEqual(recovery["status"], "prepared")
+            self.assertEqual([p["passage_id"] for p in recovered_paper["passages"]], ["PMC111:p2"])
+
+    def test_combine_run_outputs_uses_original_success_and_recovery_success(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            original = root / "original"
+            recovery = root / "recovery"
+            combined = root / "combined"
+            write_json(original / "extraction_report.json", {"passages": [
+                {"pmid": "111", "passage_id": "PMC111:p1", "status": "ok", "candidate_count": 0},
+                {"pmid": "111", "passage_id": "PMC111:p2", "status": "error", "candidate_count": 0, "error_code": "API_ERROR", "message": "429"},
+            ]})
+            write_json(original / "candidate_records.json", {"model": "m", "prompt_version": "p", "prompt_sha256": "h", "records": []})
+            write_json(original / "selected_corpus" / "papers" / "PMID111.json", {
+                "pmid": "111",
+                "pmcid": "PMC111",
+                "title": "Paper",
+                "passages": [
+                    {"passage_id": "PMC111:p1", "section": "results", "section_title": "Results", "kind": "paragraph", "text": "empty"},
+                    {"passage_id": "PMC111:p2", "section": "results", "section_title": "Results", "kind": "paragraph", "text": "recovered finding"},
+                ],
+            })
+            write_json(recovery / "recovery_extraction_report.json", {"passages": [
+                {"pmid": "111", "passage_id": "PMC111:p2", "status": "ok", "candidate_count": 1},
+            ]})
+            write_json(recovery / "recovery_candidate_records.json", {"records": [{
+                "record_id": "r1",
+                "pmid": "111",
+                "passage_id": "PMC111:p2",
+                "experiment": "exp",
+                "outcome_label": "supportive",
+                "supporting_text": "recovered finding",
+            }]})
+
+            result = combine_run_outputs(original, recovery, combined)
+            provenance = json.loads((combined / "combined_passage_provenance.json").read_text())
+            records = json.loads((combined / "combined_candidate_records.json").read_text())
+
+            self.assertEqual(result["records"], 1)
+            self.assertEqual(len(provenance["passages"]), 2)
+            self.assertEqual(records["records"][0]["record_id"], "r1")
+
+    def test_load_saved_development_run_reads_report_and_original_config(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            original = root / "original"
+            saved = root / "saved"
+            write_json(original / "run_config.json", {"research_question": "saved question", "drug": "drug"})
+            write_json(saved / "combined_passage_provenance.json", {
+                "inputs": {"original_run": str(original)},
+                "coverage": {"selected_successful_passages": 1, "candidate_records": 1, "duplicate_record_ids": []},
+                "passages": [{"source_run": "original"}],
+            })
+            (saved / "combined_draft_evidence_report.md").parent.mkdir(parents=True, exist_ok=True)
+            (saved / "combined_draft_evidence_report.md").write_text("# Saved report\n", encoding="utf-8")
+            write_json(saved / "combined_candidate_records.json", {"records": [{"record_id": "r1"}]})
+            write_json(saved / "combined_validation_report.json", {"counts": {"records": 1}, "records": []})
+
+            loaded = load_saved_development_run(saved)
+
+            self.assertEqual(loaded["run_config"]["research_question"], "saved question")
+            self.assertIn("Saved report", loaded["report_text"])
+            self.assertEqual(loaded["candidate_count"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
