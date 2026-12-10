@@ -3,10 +3,10 @@
     python3 agent_benchmark/run_benchmark.py                       # baselines only
     python3 agent_benchmark/run_benchmark.py --policies all        # + LLM agents (needs LLM_API_KEY)
     python3 agent_benchmark/run_benchmark.py --policies llm --limit 10
-    python3 agent_benchmark/run_benchmark.py --policies llm --split dev   # prompt tuning only
+    python3 agent_benchmark/run_benchmark.py --policies llm --split dev   # prompt check only
     python3 agent_benchmark/run_benchmark.py --policies all --split test  # reported results
 
-Splits (see splits.py): dev = a few propranolol cases for tuning the prompt,
+Splits (see splits.py): dev = a few propranolol cases for checking the prompt,
 in_dist = the other propranolol cases, out_dist = sildenafil + xanomeline.
 Headline numbers ("all", noise=...) never include dev cases.
 
@@ -138,7 +138,7 @@ def compute_metrics(runs):
         groups[(run["policy"], "split=" + split)].append(run)
 
         if split == "dev":
-            continue  # tuning cases never count toward reported results
+            continue  # prompt-check cases never count toward reported results
 
         groups[(run["policy"], noise_label(run))].append(run)
         groups[(run["policy"], "all")].append(run)
@@ -199,9 +199,9 @@ def write_summary(rows, runs, out_dir):
         "averaged over all cases in the group. `noise=0` uses perfect assays;",
         "`noise=1` adds wrong, inconclusive, and QC-failed results.",
         "",
-        "Splits: `dev` = propranolol cases used only to tune the agent prompt (excluded",
+        "Splits: `dev` = propranolol cases used only to check the agent prompt (excluded",
         "from `all` and the noise rows); `in_dist` = other propranolol cases;",
-        "`out_dist` = sildenafil + xanomeline, never seen while tuning.",
+        "`out_dist` = sildenafil + xanomeline, never seen during the prompt check.",
         "",
         "| Policy | Cases | n | Accuracy | Missed GO | False GO | Mean cost | Mean experiments | Early stops |",
         "|---|---|---|---|---|---|---|---|---|",
@@ -274,7 +274,7 @@ def main():
     parser.add_argument("--scenarios", nargs="+")
     parser.add_argument("--noise", nargs="+", help="e.g. 0 1 historical")
     parser.add_argument("--split", choices=list(SPLITS) + ["test"],
-                        help="dev (prompt tuning), in_dist, out_dist, or test (in_dist + out_dist)")
+                        help="dev (prompt check), in_dist, out_dist, or test (in_dist + out_dist)")
     parser.add_argument("--limit", type=int, help="only the first N matching cases")
     parser.add_argument("--out", default=str(RESULTS_DIR))
     parser.add_argument("--fresh", action="store_true", help="ignore earlier runs.jsonl and start over")

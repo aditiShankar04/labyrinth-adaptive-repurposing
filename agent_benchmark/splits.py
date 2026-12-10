@@ -4,11 +4,11 @@ Following the mentor advice "start narrow, validate in-distribution first,
 then test out-of-distribution":
 
     dev       a few propranolol cases. The ONLY cases you may look at while
-              writing or tuning the agent's prompt. Never reported as results.
+              writing or checking the agent's prompt. Never reported as results.
     in_dist   the remaining propranolol cases (same drug family, beta blocker,
               and same evidence graph as dev). Includes the historical replay.
     out_dist  sildenafil and xanomeline: different drugs, diseases and graphs
-              the prompt was never tuned on. Tests whether the agent generalizes.
+              never seen while checking the prompt. Tests whether the agent generalizes.
 
 The split is defined by case id, so it is stable across reruns and also
 applies to runs saved before this file existed.

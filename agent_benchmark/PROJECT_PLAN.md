@@ -16,14 +16,14 @@
 | **Players** | 1. Labyrinth's rules<br>2. Random picks<br>3. Cheapest test first<br>4. An AI agent that plays by calling tools ("run this test", "I decide GO") | `policies.py`, `agent.py` |
 | **MCP server** | The same tools, offered so any AI app that supports MCP can play | `mcp_server.py` |
 | **Scorekeeper** | Measures: Was the final answer right? Did it wrongly drop a good drug (missed GO)? Did it wrongly push a bad drug (false GO)? How much did it spend, and how many tests? Outputs a table and a chart. | `run_benchmark.py` |
-| **Train/test split** | **Dev:** 8 propranolol cases, the only ones used to adjust the AI's instructions.<br>**In-distribution:** the other propranolol cases (same drug and graph).<br>**Out-of-distribution:** sildenafil and xanomeline (new drugs the AI was never tuned on). Dev cases never count in the reported results. | `splits.py` |
+| **Train/test split** | **Dev:** 8 propranolol cases, the only ones used to check the AI's instructions.<br>**In-distribution:** the other propranolol cases (same drug and graph).<br>**Out-of-distribution:** sildenafil and xanomeline (new drugs the AI never saw during the prompt check). Dev cases never count in the reported results. | `splits.py` |
 | **Tests** | 24 automated checks, all passing | `tests/` |
 | **README** | First draft written | `README.md` |
 
 ### Results so far (no AI yet)
 - **Perfect lab tests:** every player gets 100% right. Labyrinth's rules spend the least.
 - **Noisy lab tests:** every player drops to about 80% right. Most mistakes are dropping drugs that should have been GO.
-- **By split:** labyrinth's rules score about the same on propranolol (81%) and on the new drugs (80%). That's expected, since they aren't tuned on anything. The real test is whether the AI holds up on the new drugs.
+- **By split:** labyrinth's rules score about the same on propranolol (81%) and on the new drugs (80%). That's expected, since they have nothing to tune. The real test is whether the AI holds up on the new drugs.
 
 ### AI agent so far
 - It runs on the local model already installed (`qwen3.5:4b` in Ollama) and got both real-history cases right.
@@ -63,6 +63,6 @@
 
 ## The result we're aiming for
 
-> "With noisy tests, the AI agent was X% right on propranolol and Y% on drugs it was never tuned on. Labyrinth's rules were 80% right at cost 20.5."
+> "With noisy tests, the AI agent was X% right on propranolol and Y% on drugs it never saw during the prompt check. Labyrinth's rules were 80% right at cost 20.5."
 
 Either outcome answers the real question: **should an AI make these decisions, or only explain them?**

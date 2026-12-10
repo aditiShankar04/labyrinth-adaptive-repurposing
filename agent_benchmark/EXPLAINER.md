@@ -73,7 +73,7 @@ Our mentors said: start narrow, test on familiar cases first, then on new ones. 
 
 - **Dev (8 propranolol cases):** the only cases we can use to adjust the AI's instructions. They're never counted in the results.
 - **In-distribution:** the other propranolol cases. Same drug, same map.
-- **Out-of-distribution:** sildenafil and xanomeline. New drugs the AI was never tuned on.
+- **Out-of-distribution:** sildenafil and xanomeline. New drugs the AI never saw during the prompt check.
 
 This answers a second question: **does the AI still do well on drugs it has never seen?**
 
@@ -107,4 +107,4 @@ The AI only replaces **the formula**. It still uses labyrinth's map and rules, a
 
 ## One-line pitch for the talk
 
-> "Labyrinth picks experiments with a fixed formula that nobody had tested. We built a benchmark to grade any strategy against hidden right answers, then asked whether an AI agent does better, including on drugs it was never tuned on."
+> "Labyrinth picks experiments with a fixed formula that nobody had tested. We built a benchmark to grade any strategy against hidden right answers, then asked whether an AI agent does better, including on drugs it never saw during the prompt check."
