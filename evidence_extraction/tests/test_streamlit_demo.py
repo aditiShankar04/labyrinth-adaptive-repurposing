@@ -11,7 +11,12 @@ from evidence_extraction.streamlit_demo import (
     extraction_coverage,
     load_saved_development_run,
     make_selected_corpus,
+    presentation_cards,
+    presentation_overview,
     prepare_recovery_run,
+    readable_conditions,
+    readable_validation_messages,
+    readable_warning_summary,
     run_demo_pipeline,
     write_json,
 )
@@ -210,6 +215,95 @@ class StreamlitDemoHelperTests(unittest.TestCase):
             self.assertEqual(loaded["run_config"]["research_question"], "saved question")
             self.assertIn("Saved report", loaded["report_text"])
             self.assertEqual(loaded["candidate_count"], 1)
+
+    def test_presentation_overview_derives_counts_from_records_and_validation(self):
+        records = {"records": [
+            {"record_id": "r1", "pmid": "111"},
+            {"record_id": "r2", "pmid": "222"},
+            {"record_id": "r3", "pmid": "222"},
+        ]}
+        validation = {"records": [
+            {"record_id": "r1", "source_grounding_passed": True},
+            {"record_id": "r2", "source_grounding_passed": False},
+        ]}
+
+        overview = presentation_overview(records, validation)
+
+        self.assertEqual(overview["candidate_findings"], 3)
+        self.assertEqual(overview["source_papers_represented"], 2)
+        self.assertEqual(overview["quote_checks"], {"passed": 1, "failed": 1, "not_evaluated": 1})
+
+    def test_presentation_cards_preserve_records_and_mark_missing_review_not_evaluated(self):
+        quote = "Exact supporting quote with *markdown-like* characters."
+        records = {"records": [{
+            "record_id": "r1",
+            "pmid": "111",
+            "intervention": "Rapamycin",
+            "supporting_text": quote,
+        }]}
+
+        cards = presentation_cards(records)
+
+        self.assertEqual(cards[0]["record"]["intervention"], "Rapamycin")
+        self.assertEqual(cards[0]["record"]["supporting_text"], quote)
+        self.assertEqual(cards[0]["validation"]["status"], "Not evaluated")
+        self.assertEqual(cards[0]["judge"]["status"], "Not evaluated")
+
+    def test_presentation_cards_keep_failed_grounding_and_judge_errors_visible(self):
+        records = {"records": [{"record_id": "r1", "pmid": "111", "supporting_text": "q"}]}
+        validation = {"records": [{
+            "record_id": "r1",
+            "source_grounding_passed": False,
+            "errors": [{"code": "QUOTE_NOT_FOUND", "message": "missing quote"}],
+            "warnings": [{"code": "MISSING_OPTIONAL_FIELD", "message": "endpoint is not reported"}],
+        }]}
+        judge = {"records": [{
+            "record_id": "r1",
+            "status": "error",
+            "error_code": "API_ERROR",
+            "message": "rate limited",
+            "field_judgments": {},
+        }]}
+
+        card = presentation_cards(records, validation, judge)[0]
+
+        self.assertEqual(card["validation"]["status"], "Failed")
+        self.assertEqual(card["validation"]["errors"][0]["code"], "QUOTE_NOT_FOUND")
+        self.assertEqual(card["judge"]["status"], "Error: API_ERROR")
+        self.assertIn("rate limited", card["judge"]["issues"])
+
+    def test_presentation_cards_surface_judge_field_issues(self):
+        records = {"records": [{"record_id": "r1", "pmid": "111"}]}
+        judge = {"records": [{
+            "record_id": "r1",
+            "status": "issues_flagged",
+            "field_judgments": {
+                "intervention": {"judgment": "unsupported_by_passage", "explanation": "not in quote"},
+            },
+        }]}
+
+        card = presentation_cards(records, judge_document=judge)[0]
+
+        self.assertEqual(card["judge"]["status"], "issues_flagged")
+        self.assertEqual(card["judge"]["issues"], ["intervention: unsupported_by_passage — not in quote"])
+
+    def test_readable_conditions_handles_empty_and_values(self):
+        self.assertEqual(readable_conditions({}), [])
+        self.assertEqual(readable_conditions(None), [])
+        self.assertEqual(readable_conditions({"follow_up_time": "3 months"}), [("follow up time", "3 months")])
+
+    def test_readable_validation_messages_and_warning_summary(self):
+        self.assertEqual(readable_validation_messages([], "No quote-validation errors."), ["No quote-validation errors."])
+        self.assertEqual(
+            readable_validation_messages([{"code": "QUOTE_NOT_FOUND", "message": "missing quote"}], "none"),
+            ["QUOTE_NOT_FOUND: missing quote"],
+        )
+        summary = readable_warning_summary({"records": [
+            {"warnings": [{"code": "MISSING_OPTIONAL_FIELD", "message": "publication_date is not reported"}]},
+            {"warnings": [{"code": "MISSING_OPTIONAL_FIELD", "message": "publication_date is not reported"}]},
+        ]})
+
+        self.assertEqual(summary, ["Publication date is missing from 2 extracted records."])
 
 
 if __name__ == "__main__":

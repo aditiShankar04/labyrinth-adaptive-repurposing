@@ -193,6 +193,137 @@ def load_json(path):
         return json.load(file)
 
 
+def get_candidate_records(records_document):
+    if not records_document:
+        return []
+    if isinstance(records_document, list):
+        return records_document
+    return records_document.get("records", []) or []
+
+
+def index_by_record_id(document):
+    return {
+        item.get("record_id"): item
+        for item in (document or {}).get("records", [])
+        if item.get("record_id")
+    }
+
+
+def summarize_judge_entry(judge_entry):
+    if not judge_entry:
+        return {"status": "Not evaluated", "issues": []}
+    if judge_entry.get("status") == "error":
+        return {
+            "status": f"Error: {judge_entry.get('error_code', 'unknown')}",
+            "issues": [judge_entry.get("message") or "Judge review error"],
+        }
+    status = judge_entry.get("status") or "Not evaluated"
+    issues = []
+    for field, result in sorted((judge_entry.get("field_judgments") or {}).items()):
+        judgment = result.get("judgment")
+        explanation = result.get("explanation") or ""
+        if judgment in {"unsupported_by_passage", "contradicted_by_passage", "insufficient_context"}:
+            issues.append(f"{field}: {judgment}" + (f" — {explanation}" if explanation else ""))
+    return {"status": status, "issues": issues}
+
+
+def summarize_validation_entry(validation_entry):
+    if not validation_entry:
+        return {"status": "Not evaluated", "errors": [], "warnings": []}
+    errors = validation_entry.get("errors") or []
+    warnings = validation_entry.get("warnings") or []
+    if validation_entry.get("source_grounding_passed"):
+        status = "Passed"
+    else:
+        status = "Failed"
+    return {"status": status, "errors": errors, "warnings": warnings}
+
+
+def readable_validation_messages(items, empty_message):
+    if not items:
+        return [empty_message]
+    messages = []
+    for item in items:
+        code = item.get("code") or "NOTICE"
+        message = item.get("message") or "No message provided"
+        messages.append(f"{code}: {message}")
+    return messages
+
+
+def readable_warning_summary(validation_document):
+    if not validation_document:
+        return []
+    counts = {}
+    for record in validation_document.get("records", []):
+        for warning in record.get("warnings", []) or []:
+            key = (warning.get("code") or "WARNING", warning.get("message") or "No message provided")
+            counts[key] = counts.get(key, 0) + 1
+    summaries = []
+    for (code, message), count in sorted(counts.items()):
+        if code == "MISSING_OPTIONAL_FIELD" and message.endswith(" is not reported"):
+            field = message.removesuffix(" is not reported").replace("_", " ")
+            summaries.append(f"{field.capitalize()} is missing from {count} extracted record{'s' if count != 1 else ''}.")
+        else:
+            summaries.append(f"{code}: {message} ({count} record{'s' if count != 1 else ''}).")
+    return summaries
+
+
+def readable_conditions(conditions):
+    if not conditions:
+        return []
+    if isinstance(conditions, dict):
+        return [(str(key).replace("_", " "), value) for key, value in conditions.items()]
+    return [("conditions", conditions)]
+
+
+def presentation_overview(records_document, validation_document=None, judge_document=None, coverage=None):
+    records = get_candidate_records(records_document)
+    validation_index = index_by_record_id(validation_document)
+    if validation_document is None:
+        quote_checks = {"passed": None, "failed": None, "not_evaluated": len(records)}
+    else:
+        passed = 0
+        failed = 0
+        for record in records:
+            validation_entry = validation_index.get(record.get("record_id"))
+            if not validation_entry:
+                continue
+            if validation_entry.get("source_grounding_passed"):
+                passed += 1
+            else:
+                failed += 1
+        quote_checks = {
+            "passed": passed,
+            "failed": failed,
+            "not_evaluated": len(records) - passed - failed,
+        }
+
+    return {
+        "candidate_findings": len(records),
+        "source_papers_represented": len({record.get("pmid") for record in records if record.get("pmid")}),
+        "quote_checks": quote_checks,
+        "coverage": coverage,
+    }
+
+
+def presentation_cards(records_document, validation_document=None, judge_document=None):
+    records = get_candidate_records(records_document)
+    validation_index = index_by_record_id(validation_document)
+    judge_index = index_by_record_id(judge_document)
+    cards = []
+    for index, record in enumerate(records, start=1):
+        record_id = record.get("record_id")
+        validation_summary = summarize_validation_entry(validation_index.get(record_id))
+        judge_summary = summarize_judge_entry(judge_index.get(record_id))
+        cards.append({
+            "index": index,
+            "record": record,
+            "validation": validation_summary,
+            "judge": judge_summary,
+        })
+    return cards
+
+
 def _single_existing_file(run_dir, patterns, label):
     matches = []
     for pattern in patterns:
