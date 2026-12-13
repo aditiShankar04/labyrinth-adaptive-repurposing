@@ -3,7 +3,6 @@
 ### Source-linked draft evidence for drug discovery and development
 
 **Contributors:** Aditi Shankar, Awani Gadre
-
 **Final-project branch:** `aditi/evidence-extraction`  
 **Status:** Research prototype; outputs require human scientific review.
 
